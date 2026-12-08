@@ -34,8 +34,7 @@ Formato: `ID · título · origen · prioridad · esfuerzo · nota`. Lo que est�
 - BC-39 · Con `ui5 serve` (npm start) el navegador pide Component-preload.js que no existe en webapp/ (404 inofensivo, UI5 carga los archivos sueltos); en el sitio compilado no ocurre · CI-03 · Baja · S
 - BC-40 · Mensaje "Permissions policy violation: unload is not allowed" en consola (viene de OpenUI5 ResizeHandler, no del proyecto); es informativo en Edge/Chrome recientes · CI-03 · Baja · —
 - BC-41 · docs/estado_actual.md y docs/plan_de_trabajo.md contienen rutas locales (<user home>...) y _private/ las excluye solo en disco; revisar antes de hacer público el repo · CI-03 · Media · S
-
-
+- BC-42 · Capturas del README: comprobar que la ruta de ejecución muestre foto y firma (puede requerir otro checklist o desplazamiento) · CI-05a · Baja · S
 - BC-47 · El tema sap_horizon de 1.120 no expone las variables CSS `--sap*` en la página, así que las reglas de style.css que usan `var(--sap…)` sin valor de respaldo no tienen efecto; revisar el resto de style.css · CI-05pre2 · Media · S
 
 ## Resueltos
