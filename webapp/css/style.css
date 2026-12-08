@@ -1,0 +1,185 @@
+/* SAP Check Inspector - Custom Styles */
+
+/* ===== Global ===== */
+.sapCheckInspectorApp {
+	background-color: var(--sapBackgroundColor);
+}
+
+/* ===== Navigation ===== */
+.sapCheckNavList .sapTntNavLIItem {
+	font-weight: 500;
+}
+
+/* ===== Home tiles ===== */
+.sapCheckHomeTile {
+	cursor: pointer;
+	transition: box-shadow 0.2s ease;
+}
+
+.sapCheckHomeTile:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sapCheckTileNumber {
+	font-size: 2.5rem !important;
+	font-weight: 700 !important;
+}
+
+.sapCheckTileNumberSuccess {
+	color: var(--sapPositiveColor) !important;
+}
+
+.sapCheckTileNumberError {
+	color: var(--sapNegativeColor) !important;
+}
+
+.sapCheckTileNumberWarning {
+	color: var(--sapCriticalColor) !important;
+}
+
+.sapCheckTileNumberInfo {
+	color: var(--sapInformativeColor) !important;
+}
+
+/* ===== Score display ===== */
+.sapCheckScoreLarge {
+	font-size: 3rem !important;
+	font-weight: 700 !important;
+	text-align: center;
+}
+
+.sapCheckScorePass {
+	color: var(--sapPositiveColor) !important;
+}
+
+.sapCheckScoreFail {
+	color: var(--sapNegativeColor) !important;
+}
+
+/* ===== Template Designer ===== */
+.sapCheckSectionCard {
+	margin-bottom: 1rem;
+	border-left: 4px solid var(--sapBrandColor);
+}
+
+.sapCheckQuestionCard {
+	margin: 0.5rem 0;
+	padding: 1rem;
+	border-radius: 0.5rem;
+	background-color: var(--sapGroup_ContentBackground);
+	border: 1px solid var(--sapGroup_ContentBorderColor);
+}
+
+.sapCheckQuestionCard:hover {
+	border-color: var(--sapBrandColor);
+}
+
+.sapCheckDragHandle {
+	cursor: grab;
+	color: var(--sapContent_IconColor);
+	padding: 0.5rem;
+}
+
+.sapCheckAddQuestionBtn {
+	border: 2px dashed var(--sapContent_ForegroundBorderColor) !important;
+	border-radius: 0.5rem !important;
+	margin: 0.5rem 0;
+}
+
+/* ===== Checklist Execution ===== */
+.sapCheckExecutionHeader {
+	padding: 1rem;
+	background: linear-gradient(135deg, var(--sapBrandColor), var(--sapHighlightColor));
+	color: var(--sapShell_TextColor);
+}
+
+.sapCheckProgressContainer {
+	padding: 0.5rem 1rem;
+	background-color: var(--sapObjectHeader_Background);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.sapCheckQuestionRequired::after {
+	content: " *";
+	color: var(--sapNegativeColor);
+}
+
+.sapCheckOkBtn.sapMSegBBtnSel {
+	background-color: var(--sapPositiveColor) !important;
+	color: #fff !important;
+}
+
+.sapCheckNokBtn.sapMSegBBtnSel {
+	background-color: var(--sapNegativeColor) !important;
+	color: #fff !important;
+}
+
+.sapCheckNaBtn.sapMSegBBtnSel {
+	background-color: var(--sapNeutralColor) !important;
+	color: #fff !important;
+}
+
+/* ===== Signature pad ===== */
+.sapCheckSignatureCanvas {
+	border: 2px solid var(--sapField_BorderColor);
+	border-radius: 0.5rem;
+	background-color: #ffffff;
+	touch-action: none;
+}
+
+/* ===== Review ===== */
+.sapCheckReviewNok {
+	background-color: var(--sapErrorBackground) !important;
+	border-left: 4px solid var(--sapNegativeColor);
+	padding: 0.75rem;
+	border-radius: 0.25rem;
+}
+
+.sapCheckReviewOk {
+	padding: 0.75rem;
+}
+
+/* ===== Dashboard cards ===== */
+.sapCheckDashCard {
+	height: 320px;
+}
+
+/* ===== Empty state ===== */
+.sapCheckEmptyState {
+	text-align: center;
+	padding: 3rem;
+}
+
+.sapCheckEmptyState .sapUiIcon {
+	font-size: 4rem !important;
+	color: var(--sapContent_IllustrativeColor) !important;
+	margin-bottom: 1rem;
+}
+
+/* ===== Responsive adjustments ===== */
+@media (max-width: 600px) {
+	.sapCheckTileNumber {
+		font-size: 2rem !important;
+	}
+
+	.sapCheckScoreLarge {
+		font-size: 2rem !important;
+	}
+
+	.sapCheckQuestionCard {
+		padding: 0.5rem;
+	}
+}
+
+/* ===== Status badge helper ===== */
+.sapCheckStatusBadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.25rem 0.75rem;
+	border-radius: 1rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+}

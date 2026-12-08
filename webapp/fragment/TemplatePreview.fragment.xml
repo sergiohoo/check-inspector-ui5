@@ -1,0 +1,20 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog
+		id="templatePreviewDialog"
+		title="{i18n>preview}"
+		contentWidth="600px"
+		contentHeight="80%"
+		verticalScrolling="true">
+		<content>
+			<ScrollContainer vertical="true" height="100%">
+				<VBox id="previewContent" class="sapUiSmallMargin"/>
+			</ScrollContainer>
+		</content>
+		<endButton>
+			<Button text="{i18n>close}" press="onClosePreview"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

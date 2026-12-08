@@ -1,0 +1,102 @@
+<mvc:View
+	controllerName="checkinspector.controller.TemplateList"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Page
+		id="templateListPage"
+		showNavButton="true"
+		navButtonPress="onNavBack">
+
+		<customHeader>
+			<Bar>
+				<contentLeft>
+					<Button icon="sap-icon://nav-back" press="onNavBack"/>
+				</contentLeft>
+				<contentMiddle>
+					<Title text="{i18n>templateListTitle}" level="H3"/>
+				</contentMiddle>
+				<contentRight>
+					<Button
+						text="{i18n>templateListNew}"
+						icon="sap-icon://add"
+						type="Emphasized"
+						press="onCreateTemplate"/>
+				</contentRight>
+			</Bar>
+		</customHeader>
+
+		<subHeader>
+			<Toolbar>
+				<SearchField
+					id="templateSearch"
+					placeholder="{i18n>templateListSearch}"
+					search="onSearch"
+					liveChange="onSearch"
+					width="100%"/>
+			</Toolbar>
+		</subHeader>
+
+		<content>
+			<IconTabBar
+				id="templateTabBar"
+				select="onTabSelect"
+				selectedKey="ALL"
+				stretchContentHeight="true"
+				applyContentPadding="true">
+
+				<items>
+					<IconTabFilter key="ALL" text="{i18n>templateListAll}" count="{templateList>/totalCount}"/>
+					<IconTabFilter key="ACTIVE" text="{i18n>templateListActive}" count="{templateList>/activeCount}" iconColor="Positive"/>
+					<IconTabFilter key="DRAFT" text="{i18n>templateListDraft}" count="{templateList>/draftCount}" iconColor="Critical"/>
+					<IconTabFilter key="ARCHIVED" text="{i18n>templateListArchived}" count="{templateList>/archivedCount}" iconColor="Neutral"/>
+				</items>
+
+				<content>
+					<List
+						id="templateList"
+						items="{/Templates}"
+						noDataText="{i18n>templateListEmpty}"
+						mode="SingleSelectMaster"
+						itemPress="onTemplatePress"
+						growing="true"
+						growingThreshold="20">
+						<ObjectListItem
+							title="{Title}"
+							number="v{Version}"
+							type="Active"
+							icon="{
+								path: 'Category',
+								formatter: '.formatter.categoryIcon'
+							}">
+							<attributes>
+								<ObjectAttribute text="{Description}"/>
+								<ObjectAttribute text="{
+									path: 'Category',
+									formatter: '.formatter.categoryText'
+								}"/>
+								<ObjectAttribute text="{
+									parts: ['QuestionCount'],
+									formatter: '.formatQuestionCount'
+								}"/>
+							</attributes>
+							<firstStatus>
+								<ObjectStatus
+									text="{
+										path: 'Status',
+										formatter: '.formatter.templateStatusText'
+									}"
+									state="{
+										path: 'Status',
+										formatter: '.formatter.templateStatusState'
+									}"/>
+							</firstStatus>
+						</ObjectListItem>
+					</List>
+				</content>
+
+			</IconTabBar>
+		</content>
+	</Page>
+</mvc:View>

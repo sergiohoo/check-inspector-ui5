@@ -1,0 +1,67 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form">
+
+	<Dialog
+		id="questionEditorDialog"
+		title="{i18n>designerAddQuestion}"
+		contentWidth="500px"
+		verticalScrolling="true">
+		<content>
+			<form:SimpleForm
+				editable="true"
+				layout="ResponsiveGridLayout"
+				labelSpanL="4" labelSpanM="4"
+				class="sapUiSmallMargin">
+
+				<Label text="{i18n>designerQuestionText}" required="true"/>
+				<Input id="qeQuestionText" value="" placeholder="{i18n>designerQuestionText}"/>
+
+				<Label text="{i18n>designerQuestionType}" required="true"/>
+				<Select id="qeQuestionType" selectedKey="OK_NOK_NA" change="onQETypeChange">
+					<core:Item key="YES_NO" text="Sí / No"/>
+					<core:Item key="OK_NOK_NA" text="OK / No OK / N/A"/>
+					<core:Item key="TEXT" text="Texto"/>
+					<core:Item key="TEXTAREA" text="Texto largo"/>
+					<core:Item key="NUMBER" text="Numérico"/>
+					<core:Item key="SELECT" text="Selección única"/>
+					<core:Item key="MULTI_SELECT" text="Selección múltiple"/>
+					<core:Item key="RADIO" text="Radio buttons"/>
+					<core:Item key="DATE" text="Fecha"/>
+					<core:Item key="DATETIME" text="Fecha y hora"/>
+					<core:Item key="RATING" text="Calificación"/>
+					<core:Item key="PHOTO" text="Fotografía"/>
+					<core:Item key="SIGNATURE" text="Firma digital"/>
+					<core:Item key="GPS" text="Geolocalización"/>
+					<core:Item key="BARCODE" text="Código de barras"/>
+					<core:Item key="HEADER" text="Encabezado"/>
+				</Select>
+
+				<Label text="{i18n>designerRequired}"/>
+				<CheckBox id="qeRequired" selected="true"/>
+
+				<Label text="{i18n>designerPhotoRequired}"/>
+				<CheckBox id="qePhotoRequired" selected="false"/>
+
+				<Label text="{i18n>designerHelpText}"/>
+				<Input id="qeHelpText" value="" placeholder="{i18n>designerHelpText}"/>
+
+				<Label text="{i18n>designerOptions}" id="qeOptionsLabel"/>
+				<Input id="qeOptions" value="" placeholder="Opción 1|Opción 2|Opción 3"/>
+
+				<Label text="{i18n>designerScoreWeight}"/>
+				<Input id="qeScoreWeight" value="0" type="Number"/>
+
+				<Label text="{i18n>designerCorrectAnswer}"/>
+				<Input id="qeCorrectAnswer" value=""/>
+			</form:SimpleForm>
+		</content>
+		<beginButton>
+			<Button text="{i18n>save}" type="Emphasized" press="onQESave"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>cancel}" press="onQECancel"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

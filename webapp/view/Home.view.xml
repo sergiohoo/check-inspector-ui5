@@ -1,0 +1,126 @@
+<mvc:View
+	controllerName="checkinspector.controller.Home"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout">
+
+	<Page
+		id="homePage"
+		showHeader="true"
+		showNavButton="false">
+
+		<customHeader>
+			<Bar>
+				<contentMiddle>
+					<Title text="{i18n>homeTitle}" level="H3"/>
+				</contentMiddle>
+				<contentRight>
+					<Button
+						icon="sap-icon://refresh"
+						press="onRefresh"
+						tooltip="{i18n>refresh}"/>
+				</contentRight>
+			</Bar>
+		</customHeader>
+
+		<content>
+			<VBox class="sapUiSmallMargin">
+
+				<!-- Tiles principales -->
+				<layout:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+
+					<GenericTile
+						header="{i18n>homePendingInspections}"
+						subheader="{home>/pendingSubheader}"
+						press="onPendingPress"
+						class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+						<TileContent>
+							<NumericContent
+								value="{home>/pendingCount}"
+								valueColor="{home>/pendingColor}"
+								icon="sap-icon://task"/>
+						</TileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="{i18n>homePendingApprovals}"
+						subheader="{home>/approvalSubheader}"
+						press="onApprovalsPress"
+						class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+						<TileContent>
+							<NumericContent
+								value="{home>/approvalCount}"
+								valueColor="Neutral"
+								icon="sap-icon://approvals"/>
+						</TileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="{i18n>homeCompletedToday}"
+						class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+						<TileContent>
+							<NumericContent
+								value="{home>/completedTodayCount}"
+								valueColor="Good"
+								icon="sap-icon://complete"/>
+						</TileContent>
+					</GenericTile>
+
+					<GenericTile
+						header="{i18n>homeAverageScore}"
+						class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+						<TileContent>
+							<NumericContent
+								value="{home>/averageScore}"
+								scale="%"
+								valueColor="{home>/avgScoreColor}"
+								icon="sap-icon://performance"/>
+						</TileContent>
+					</GenericTile>
+
+				</layout:HorizontalLayout>
+
+				<!-- Botón Nueva Inspección -->
+				<VBox alignItems="Center" class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+					<Button
+						text="{i18n>homeNewInspection}"
+						icon="sap-icon://add-document"
+						type="Emphasized"
+						press="onNewInspection"/>
+				</VBox>
+
+				<!-- Últimas inspecciones -->
+				<Panel
+					headerText="{i18n>homeLastInspection}"
+					expandable="false"
+					class="sapUiSmallMarginTop">
+					<List
+						id="recentList"
+						items="{home>/recentChecklists}"
+						noDataText="{i18n>homeNoData}"
+						mode="SingleSelectMaster"
+						itemPress="onChecklistPress">
+						<ObjectListItem
+							title="{home>TemplateTitle}"
+							number="{home>scoreText}"
+							numberState="{home>scoreState}"
+							type="Active"
+							icon="{home>resultIcon}">
+							<attributes>
+								<ObjectAttribute text="{home>LocationName}"/>
+								<ObjectAttribute text="{home>InspectorName}"/>
+								<ObjectAttribute text="{home>dateText}"/>
+							</attributes>
+							<firstStatus>
+								<ObjectStatus
+									text="{home>statusText}"
+									state="{home>statusState}"/>
+							</firstStatus>
+						</ObjectListItem>
+					</List>
+				</Panel>
+
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

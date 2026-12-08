@@ -1,0 +1,130 @@
+<mvc:View
+	controllerName="checkinspector.controller.ChecklistExecution"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:layout="sap.ui.layout">
+
+	<Page
+		id="executionPage"
+		showNavButton="true"
+		navButtonPress="onNavBack"
+		busy="{exec>/busy}">
+
+		<customHeader>
+			<Bar>
+				<contentLeft>
+					<Button icon="sap-icon://nav-back" press="onNavBack"/>
+				</contentLeft>
+				<contentMiddle>
+					<Title text="{exec>/title}" level="H4"/>
+				</contentMiddle>
+				<contentRight>
+					<Button
+						text="{i18n>execSaveDraft}"
+						icon="sap-icon://save"
+						press="onSaveDraft"
+						visible="{exec>/inspectionStarted}"/>
+				</contentRight>
+			</Bar>
+		</customHeader>
+
+		<content>
+			<!-- Panel de inicio: selección de plantilla y ubicación -->
+			<VBox id="startPanel" visible="{= !${exec>/inspectionStarted}}" class="sapUiMediumMargin">
+				<Panel headerText="{i18n>execTitle}" class="sapUiSmallMarginBottom">
+					<VBox class="sapUiSmallMargin">
+						<Label text="{i18n>execSelectTemplate}" required="true"/>
+						<Select
+							id="templateSelect"
+							selectedKey="{exec>/selectedTemplateId}"
+							change="onTemplateSelect"
+							width="100%"
+							class="sapUiSmallMarginBottom">
+							<core:Item key="" text="-- Seleccionar --"/>
+						</Select>
+
+						<Label text="{i18n>execSelectLocation}" required="true"/>
+						<Select
+							id="locationSelect"
+							selectedKey="{exec>/selectedLocationId}"
+							width="100%"
+							class="sapUiSmallMarginBottom">
+							<core:Item key="" text="-- Seleccionar --"/>
+						</Select>
+
+						<Label text="{i18n>execReferenceType}"/>
+						<Select
+							selectedKey="{exec>/referenceType}"
+							width="100%"
+							class="sapUiSmallMarginBottom">
+							<core:Item key="VEHICLE" text="{i18n>refVehicle}"/>
+							<core:Item key="EQUIPMENT" text="{i18n>refEquipment}"/>
+							<core:Item key="PLANT" text="{i18n>refPlant}"/>
+							<core:Item key="ORDER" text="{i18n>refOrder}"/>
+							<core:Item key="OTHER" text="{i18n>refOther}"/>
+						</Select>
+
+						<Label text="{i18n>execReference}"/>
+						<Input
+							value="{exec>/referenceObject}"
+							placeholder="{i18n>execReferencePlaceholder}"
+							class="sapUiSmallMarginBottom"/>
+
+						<Button
+							text="{i18n>execStart}"
+							icon="sap-icon://begin"
+							type="Emphasized"
+							press="onStartInspection"
+							width="100%"
+							class="sapUiMediumMarginTop"/>
+					</VBox>
+				</Panel>
+			</VBox>
+
+			<!-- Panel de ejecución -->
+			<VBox id="executionPanel" visible="{exec>/inspectionStarted}">
+				<!-- Barra de progreso -->
+				<VBox class="sapCheckProgressContainer">
+					<HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiTinyMarginBottom">
+						<Text text="{exec>/progressText}"/>
+						<Text text="{exec>/progressPercent}"/>
+					</HBox>
+					<ProgressIndicator
+						percentValue="{exec>/progressValue}"
+						displayValue="{exec>/progressPercent}"
+						state="{= ${exec>/progressValue} >= 100 ? 'Success' : 'None'}"
+						showValue="false"/>
+				</VBox>
+
+				<!-- NavContainer para secciones como páginas -->
+				<NavContainer id="sectionNavContainer" height="calc(100vh - 200px)"/>
+
+				<!-- Botones de navegación -->
+				<Toolbar class="sapUiSmallMarginTop">
+					<Button
+						text="{i18n>execPrevious}"
+						icon="sap-icon://arrow-left"
+						press="onPreviousSection"
+						enabled="{= ${exec>/currentSectionIndex} > 0}"/>
+					<ToolbarSpacer/>
+					<Text text="{exec>/sectionIndicator}"/>
+					<ToolbarSpacer/>
+					<Button
+						text="{i18n>execNext}"
+						icon="sap-icon://arrow-right"
+						iconFirst="false"
+						press="onNextSection"
+						visible="{= !${exec>/isLastSection}}"
+						type="Emphasized"/>
+					<Button
+						text="{i18n>execComplete}"
+						icon="sap-icon://accept"
+						press="onCompleteInspection"
+						visible="{exec>/isLastSection}"
+						type="Accept"/>
+				</Toolbar>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

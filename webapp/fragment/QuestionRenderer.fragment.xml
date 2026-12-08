@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<!-- Fragment genérico para renderizar una pregunta en ejecución -->
+	<!-- Se usa desde el controller dinámicamente -->
+	<VBox class="sapCheckQuestionCard">
+		<Label text="{questionText}" design="Bold" required="{isRequired}"/>
+		<Text text="{helpText}" visible="{= !!${helpText}}" class="sapUiTinyMarginBottom sapThemeLightText"/>
+		<!-- El control específico se agrega dinámicamente desde el controller -->
+		<core:HTML id="questionControlContainer"/>
+	</VBox>
+</core:FragmentDefinition>

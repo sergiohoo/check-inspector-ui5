@@ -1,0 +1,44 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<VBox class="sapUiSmallMargin">
+		<HBox alignItems="End" justifyContent="Start" wrap="Wrap">
+			<VBox class="sapUiSmallMarginEnd">
+				<Label text="{i18n>historyTemplate}"/>
+				<Select id="filterTemplate" selectedKey="" width="200px">
+					<core:Item key="" text="{i18n>historyAll}"/>
+				</Select>
+			</VBox>
+			<VBox class="sapUiSmallMarginEnd">
+				<Label text="{i18n>historyLocation}"/>
+				<Select id="filterLocation" selectedKey="" width="200px">
+					<core:Item key="" text="{i18n>historyAll}"/>
+				</Select>
+			</VBox>
+			<VBox class="sapUiSmallMarginEnd">
+				<Label text="{i18n>historyResult}"/>
+				<Select id="filterResult" selectedKey="" width="150px">
+					<core:Item key="" text="{i18n>historyAll}"/>
+					<core:Item key="PASS" text="{i18n>resultPass}"/>
+					<core:Item key="FAIL" text="{i18n>resultFail}"/>
+					<core:Item key="PENDING" text="{i18n>resultPending}"/>
+				</Select>
+			</VBox>
+			<VBox class="sapUiSmallMarginEnd">
+				<Label text="{i18n>historyDateRange}"/>
+				<DateRangeSelection id="filterDateRange" width="250px"/>
+			</VBox>
+			<Button
+				text="{i18n>filter}"
+				icon="sap-icon://filter"
+				type="Emphasized"
+				press="onApplyFilter"
+				class="sapUiSmallMarginEnd"/>
+			<Button
+				text="{i18n>refresh}"
+				icon="sap-icon://refresh"
+				press="onClearFilter"/>
+		</HBox>
+	</VBox>
+</core:FragmentDefinition>

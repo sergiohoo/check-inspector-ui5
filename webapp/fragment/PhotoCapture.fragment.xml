@@ -1,0 +1,37 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Dialog
+		id="photoCaptureDialog"
+		title="{i18n>execTakePhoto}"
+		contentWidth="400px"
+		contentHeight="400px">
+		<content>
+			<VBox alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">
+				<core:Icon
+					src="sap-icon://camera"
+					size="4rem"
+					color="#bbb"
+					class="sapUiMediumMarginBottom"/>
+				<Text text="Toque para tomar una foto o seleccionar un archivo" class="sapUiSmallMarginBottom"/>
+				<Button
+					text="{i18n>execTakePhoto}"
+					icon="sap-icon://camera"
+					type="Emphasized"
+					press="onCapturePhoto"/>
+				<Text text="o" class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+				<u:FileUploader
+					xmlns:u="sap.ui.unified"
+					id="photoFileUploader"
+					fileType="jpg,jpeg,png"
+					change="onPhotoFileSelected"
+					buttonText="Seleccionar archivo"
+					icon="sap-icon://open-folder"/>
+			</VBox>
+		</content>
+		<endButton>
+			<Button text="{i18n>close}" press="onClosePhotoDialog"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

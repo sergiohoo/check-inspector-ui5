@@ -1,0 +1,34 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form">
+
+	<Dialog
+		id="sectionEditorDialog"
+		title="{i18n>designerAddSection}"
+		contentWidth="400px">
+		<content>
+			<form:SimpleForm
+				editable="true"
+				layout="ResponsiveGridLayout"
+				labelSpanL="4" labelSpanM="4"
+				class="sapUiSmallMargin">
+
+				<Label text="{i18n>designerSectionTitle}" required="true"/>
+				<Input id="seTitle" value="" placeholder="{i18n>designerSectionTitle}"/>
+
+				<Label text="{i18n>designerSectionDesc}"/>
+				<TextArea id="seDescription" value="" rows="3" width="100%" placeholder="{i18n>designerSectionDesc}"/>
+
+				<Label text="{i18n>designerSectionRequired}"/>
+				<CheckBox id="seRequired" selected="true"/>
+			</form:SimpleForm>
+		</content>
+		<beginButton>
+			<Button text="{i18n>save}" type="Emphasized" press="onSESave"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>cancel}" press="onSECancel"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

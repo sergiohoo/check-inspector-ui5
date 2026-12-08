@@ -1,0 +1,60 @@
+<mvc:View
+	controllerName="checkinspector.controller.App"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:tnt="sap.tnt"
+	displayBlock="true">
+
+	<tnt:ToolPage id="toolPage" sideExpanded="{app>/sideExpanded}">
+
+		<tnt:header>
+			<tnt:ToolHeader>
+				<Button
+					icon="sap-icon://menu2"
+					press="onToggleSideNav"
+					tooltip="{i18n>navHome}"/>
+				<Title text="{i18n>appTitle}" level="H4" class="sapUiSmallMarginBegin"/>
+				<ToolbarSpacer/>
+				<Avatar
+					displaySize="XS"
+					initials="CM"
+					backgroundColor="Accent6"
+					press="onUserPress"/>
+				<Text text="{app>/currentUser/fullName}" class="sapUiSmallMarginBegin"/>
+			</tnt:ToolHeader>
+		</tnt:header>
+
+		<tnt:sideContent>
+			<tnt:SideNavigation id="sideNav" selectedKey="{app>/selectedNavKey}" itemSelect="onNavSelect">
+				<tnt:NavigationList>
+					<tnt:NavigationListItem
+						text="{i18n>navHome}"
+						icon="sap-icon://home"
+						key="home"/>
+					<tnt:NavigationListItem
+						text="{i18n>navNewInspection}"
+						icon="sap-icon://add-document"
+						key="newInspection"/>
+					<tnt:NavigationListItem
+						text="{i18n>navTemplates}"
+						icon="sap-icon://form"
+						key="templateList"/>
+					<tnt:NavigationListItem
+						text="{i18n>navHistory}"
+						icon="sap-icon://history"
+						key="checklistHistory"/>
+					<tnt:NavigationListItem
+						text="{i18n>navDashboard}"
+						icon="sap-icon://business-objects-experience"
+						key="dashboard"/>
+				</tnt:NavigationList>
+			</tnt:SideNavigation>
+		</tnt:sideContent>
+
+		<tnt:mainContents>
+			<NavContainer id="appContent"/>
+		</tnt:mainContents>
+
+	</tnt:ToolPage>
+
+</mvc:View>

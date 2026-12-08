@@ -1,0 +1,122 @@
+<mvc:View
+	controllerName="checkinspector.controller.Dashboard"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout"
+	xmlns:core="sap.ui.core">
+
+	<Page
+		id="dashboardPage"
+		showNavButton="true"
+		navButtonPress="onNavBack">
+
+		<customHeader>
+			<Bar>
+				<contentLeft>
+					<Button icon="sap-icon://nav-back" press="onNavBack"/>
+				</contentLeft>
+				<contentMiddle>
+					<Title text="{i18n>dashTitle}" level="H3"/>
+				</contentMiddle>
+				<contentRight>
+					<Button icon="sap-icon://refresh" press="onRefresh" tooltip="{i18n>refresh}"/>
+				</contentRight>
+			</Bar>
+		</customHeader>
+
+		<content>
+			<VBox class="sapUiSmallMargin">
+
+				<!-- KPI Tiles -->
+				<layout:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+					<GenericTile header="Total Inspecciones" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+						<TileContent>
+							<NumericContent value="{dash>/totalInspections}" icon="sap-icon://checklist-item"/>
+						</TileContent>
+					</GenericTile>
+					<GenericTile header="{i18n>homeAverageScore}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+						<TileContent>
+							<NumericContent value="{dash>/avgScore}" scale="%" valueColor="{dash>/avgScoreColor}" icon="sap-icon://performance"/>
+						</TileContent>
+					</GenericTile>
+					<GenericTile header="Tasa de Aprobación" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+						<TileContent>
+							<NumericContent value="{dash>/passRate}" scale="%" valueColor="{dash>/passRateColor}" icon="sap-icon://accept"/>
+						</TileContent>
+					</GenericTile>
+					<GenericTile header="Pendientes" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+						<TileContent>
+							<NumericContent value="{dash>/pendingCount}" valueColor="Critical" icon="sap-icon://pending"/>
+						</TileContent>
+					</GenericTile>
+				</layout:HorizontalLayout>
+
+				<!-- PASS vs FAIL -->
+				<Panel headerText="{i18n>dashPassFail}" class="sapUiSmallMarginBottom">
+					<VBox class="sapUiSmallMargin">
+						<layout:HorizontalLayout allowWrapping="true">
+							<VBox alignItems="Center" class="sapUiMediumMarginEnd">
+								<Text text="{dash>/passCount}" class="sapCheckTileNumber sapCheckTileNumberSuccess"/>
+								<Text text="{i18n>resultPass}"/>
+							</VBox>
+							<VBox alignItems="Center" class="sapUiMediumMarginEnd">
+								<Text text="{dash>/failCount}" class="sapCheckTileNumber sapCheckTileNumberError"/>
+								<Text text="{i18n>resultFail}"/>
+							</VBox>
+							<VBox alignItems="Center">
+								<Text text="{dash>/pendingResultCount}" class="sapCheckTileNumber sapCheckTileNumberWarning"/>
+								<Text text="{i18n>resultPending}"/>
+							</VBox>
+						</layout:HorizontalLayout>
+						<ProgressIndicator
+							percentValue="{dash>/passRate}"
+							displayValue="{dash>/passRate}% aprobados"
+							state="Success"
+							class="sapUiSmallMarginTop"/>
+					</VBox>
+				</Panel>
+
+				<!-- Score por plantilla -->
+				<Panel headerText="{i18n>dashScoreByTemplate}" class="sapUiSmallMarginBottom">
+					<List id="scoreByTemplateList" items="{dash>/scoreByTemplate}">
+						<CustomListItem>
+							<VBox class="sapUiSmallMargin">
+								<HBox justifyContent="SpaceBetween">
+									<Text text="{dash>template}"/>
+									<ObjectNumber number="{dash>score}" unit="%" state="{dash>state}"/>
+								</HBox>
+								<ProgressIndicator
+									percentValue="{dash>score}"
+									state="{dash>piState}"
+									showValue="false"/>
+							</VBox>
+						</CustomListItem>
+					</List>
+				</Panel>
+
+				<!-- Inspecciones por ubicación -->
+				<Panel headerText="{i18n>dashByLocation}" class="sapUiSmallMarginBottom">
+					<List id="byLocationList" items="{dash>/byLocation}">
+						<StandardListItem
+							title="{dash>location}"
+							info="{dash>count}"
+							infoState="Information"/>
+					</List>
+				</Panel>
+
+				<!-- Top hallazgos NOK -->
+				<Panel headerText="{i18n>dashTopNok}" class="sapUiSmallMarginBottom">
+					<List id="topNokList" items="{dash>/topNok}">
+						<StandardListItem
+							title="{dash>question}"
+							description="{dash>template}"
+							info="{dash>count} NOK"
+							infoState="Error"
+							icon="sap-icon://decline"/>
+					</List>
+				</Panel>
+
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

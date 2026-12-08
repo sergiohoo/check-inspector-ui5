@@ -1,0 +1,112 @@
+<mvc:View
+	controllerName="checkinspector.controller.ChecklistHistory"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<Page
+		id="historyPage"
+		showNavButton="true"
+		navButtonPress="onNavBack">
+
+		<customHeader>
+			<Bar>
+				<contentLeft>
+					<Button icon="sap-icon://nav-back" press="onNavBack"/>
+				</contentLeft>
+				<contentMiddle>
+					<Title text="{i18n>historyTitle}" level="H3"/>
+				</contentMiddle>
+				<contentRight>
+					<Button
+						icon="sap-icon://refresh"
+						press="onRefresh"
+						tooltip="{i18n>refresh}"/>
+				</contentRight>
+			</Bar>
+		</customHeader>
+
+		<subHeader>
+			<Toolbar>
+				<SearchField
+					id="historySearch"
+					placeholder="{i18n>historySearch}"
+					search="onSearch"
+					liveChange="onSearch"
+					width="100%"/>
+			</Toolbar>
+		</subHeader>
+
+		<content>
+			<IconTabBar
+				id="historyTabBar"
+				select="onTabSelect"
+				selectedKey="ALL"
+				stretchContentHeight="true"
+				applyContentPadding="true">
+
+				<items>
+					<IconTabFilter key="ALL" text="{i18n>historyAll}" count="{history>/totalCount}"/>
+					<IconTabFilter key="IN_PROGRESS" text="{i18n>statusInProgress}" count="{history>/inProgressCount}" iconColor="Critical"/>
+					<IconTabFilter key="COMPLETED" text="{i18n>statusCompleted}" count="{history>/completedCount}" iconColor="Positive"/>
+					<IconTabFilter key="APPROVED" text="{i18n>statusApproved}" count="{history>/approvedCount}" iconColor="Positive"/>
+					<IconTabFilter key="REJECTED" text="{i18n>statusRejected}" count="{history>/rejectedCount}" iconColor="Negative"/>
+				</items>
+
+				<content>
+					<List
+						id="historyList"
+						items="{/Checklists}"
+						noDataText="{i18n>historyEmpty}"
+						mode="SingleSelectMaster"
+						itemPress="onChecklistPress"
+						growing="true"
+						growingThreshold="20">
+						<ObjectListItem
+							title="{TemplateTitle}"
+							number="{
+								path: 'Score',
+								formatter: '.formatter.scoreText'
+							}"
+							numberState="{
+								path: 'Score',
+								formatter: '.formatScoreState'
+							}"
+							type="Active"
+							icon="{
+								path: 'Result',
+								formatter: '.formatter.resultIcon'
+							}"
+							intro="{ChecklistId}">
+							<attributes>
+								<ObjectAttribute text="{LocationName}" />
+								<ObjectAttribute text="{InspectorName}"/>
+								<ObjectAttribute text="{ReferenceObject}" visible="{= !!${ReferenceObject}}"/>
+								<ObjectAttribute text="{
+									path: 'StartedAt',
+									formatter: '.formatter.dateTime'
+								}"/>
+							</attributes>
+							<firstStatus>
+								<ObjectStatus
+									text="{
+										path: 'Status',
+										formatter: '.formatter.checklistStatusText'
+									}"
+									state="{
+										path: 'Status',
+										formatter: '.formatter.checklistStatusState'
+									}"
+									icon="{
+										path: 'Status',
+										formatter: '.formatter.checklistStatusIcon'
+									}"/>
+							</firstStatus>
+						</ObjectListItem>
+					</List>
+				</content>
+
+			</IconTabBar>
+		</content>
+	</Page>
+</mvc:View>

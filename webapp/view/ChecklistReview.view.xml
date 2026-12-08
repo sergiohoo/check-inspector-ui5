@@ -1,0 +1,189 @@
+<mvc:View
+	controllerName="checkinspector.controller.ChecklistReview"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:uxap="sap.uxap"
+	xmlns:layout="sap.ui.layout">
+
+	<Page
+		id="reviewPage"
+		showNavButton="true"
+		navButtonPress="onNavBack"
+		busy="{review>/busy}">
+
+		<customHeader>
+			<Bar>
+				<contentLeft>
+					<Button icon="sap-icon://nav-back" press="onNavBack"/>
+				</contentLeft>
+				<contentMiddle>
+					<Title text="{i18n>reviewTitle}" level="H3"/>
+				</contentMiddle>
+				<contentRight>
+					<Button
+						text="{i18n>reviewExportPdf}"
+						icon="sap-icon://pdf-attachment"
+						enabled="false"
+						tooltip="{i18n>reviewComingSoon}"/>
+				</contentRight>
+			</Bar>
+		</customHeader>
+
+		<content>
+			<uxap:ObjectPageLayout id="reviewObjectPage">
+
+				<uxap:headerTitle>
+					<uxap:ObjectPageDynamicHeaderTitle>
+						<uxap:heading>
+							<Title text="{review>/checklist/TemplateTitle}" level="H2"/>
+						</uxap:heading>
+						<uxap:expandedContent>
+							<HBox>
+								<ObjectStatus
+									text="{review>/checklist/statusText}"
+									state="{review>/checklist/statusState}"
+									icon="{review>/checklist/statusIcon}"
+									class="sapUiSmallMarginEnd"/>
+								<ObjectStatus
+									text="{review>/checklist/resultText}"
+									state="{review>/checklist/resultState}"
+									icon="{review>/checklist/resultIcon}"
+									class="sapUiSmallMarginEnd"
+									visible="{= ${review>/checklist/Result} !== 'PENDING'}"/>
+							</HBox>
+						</uxap:expandedContent>
+					</uxap:ObjectPageDynamicHeaderTitle>
+				</uxap:headerTitle>
+
+				<uxap:headerContent>
+					<layout:HorizontalLayout allowWrapping="true" class="sapUiSmallMargin">
+						<layout:VerticalLayout class="sapUiMediumMarginEnd">
+							<Label text="{i18n>reviewInspector}" design="Bold"/>
+							<Text text="{review>/checklist/InspectorName}"/>
+						</layout:VerticalLayout>
+						<layout:VerticalLayout class="sapUiMediumMarginEnd">
+							<Label text="{i18n>reviewLocation}" design="Bold"/>
+							<Text text="{review>/checklist/LocationName}"/>
+						</layout:VerticalLayout>
+						<layout:VerticalLayout class="sapUiMediumMarginEnd">
+							<Label text="{i18n>reviewDate}" design="Bold"/>
+							<Text text="{review>/checklist/dateText}"/>
+						</layout:VerticalLayout>
+						<layout:VerticalLayout class="sapUiMediumMarginEnd">
+							<Label text="{i18n>reviewReference}" design="Bold"/>
+							<Text text="{review>/checklist/ReferenceObject}"/>
+						</layout:VerticalLayout>
+						<layout:VerticalLayout class="sapUiMediumMarginEnd" visible="{= ${review>/checklist/Score} > 0}">
+							<Label text="{i18n>reviewScore}" design="Bold"/>
+							<ObjectNumber
+								number="{review>/checklist/Score}"
+								unit="%"
+								state="{review>/checklist/resultState}"/>
+						</layout:VerticalLayout>
+					</layout:HorizontalLayout>
+				</uxap:headerContent>
+
+				<uxap:sections>
+
+					<!-- Sección: Respuestas agrupadas por sección de la plantilla -->
+					<uxap:ObjectPageSection title="{i18n>reviewResponses}" id="responsesSection">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection>
+								<VBox id="reviewResponsesContainer" items="{path: 'review>/groupedResponses', templateShareable: false}">
+									<Panel headerText="{review>sectionTitle}" expandable="true" expanded="true" class="sapUiSmallMarginBottom">
+										<VBox items="{path: 'review>responses', templateShareable: false}">
+											<VBox
+												class="{= ${review>isCompliant} === false ? 'sapCheckReviewNok' : 'sapCheckReviewOk'} sapUiTinyMarginBottom">
+												<HBox justifyContent="SpaceBetween" alignItems="Start">
+													<VBox width="70%">
+														<Label text="{review>QuestionText}" design="Bold"/>
+														<!-- Texto para tipos normales -->
+														<Text text="{review>displayValue}" class="sapUiTinyMarginTop"
+															visible="{= ${review>QuestionType} !== 'PHOTO' &amp;&amp; ${review>QuestionType} !== 'SIGNATURE'}"/>
+														<!-- Observación -->
+														<Text
+															text="{review>Observation}"
+															class="sapUiTinyMarginTop sapThemeLightText"
+															visible="{= !!${review>Observation}}"/>
+													</VBox>
+													<VBox alignItems="End">
+														<ObjectStatus
+															text="{review>Value}"
+															state="{review>valueState}"
+															visible="{= ${review>QuestionType} === 'OK_NOK_NA' || ${review>QuestionType} === 'YES_NO'}"/>
+														<RatingIndicator
+															value="{review>numericVal}"
+															maxValue="5"
+															editable="false"
+															visible="{= ${review>QuestionType} === 'RATING'}"/>
+													</VBox>
+												</HBox>
+												<!-- Imagen para PHOTO -->
+												<Image
+													src="{= 'localService/mockdata/images/' + ${review>Value}}"
+													width="300px"
+													class="sapUiSmallMarginTop"
+													densityAware="false"
+													decorative="false"
+													alt="{review>QuestionText}"
+													visible="{= ${review>QuestionType} === 'PHOTO' &amp;&amp; !!${review>Value}}"
+													press="onImagePress"/>
+												<!-- Imagen para SIGNATURE -->
+												<Image
+													src="{= 'localService/mockdata/images/' + ${review>Value}}"
+													width="200px"
+													height="100px"
+													class="sapUiSmallMarginTop"
+													densityAware="false"
+													decorative="false"
+													alt="Firma"
+													visible="{= ${review>QuestionType} === 'SIGNATURE' &amp;&amp; !!${review>Value}}"/>
+											</VBox>
+										</VBox>
+									</Panel>
+								</VBox>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+
+					<!-- Sección: Aprobación (solo si requiere aprobación) -->
+					<uxap:ObjectPageSection
+						title="{i18n>reviewApprovalSection}"
+						visible="{review>/showApproval}"
+						id="approvalSection">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection>
+								<VBox class="sapUiSmallMargin">
+									<!-- Si ya fue aprobada/rechazada -->
+									<MessageStrip
+										text="{review>/approvalMessage}"
+										type="{review>/approvalMessageType}"
+										showIcon="true"
+										visible="{= ${review>/checklist/Status} === 'APPROVED' || ${review>/checklist/Status} === 'REJECTED'}"
+										class="sapUiSmallMarginBottom"/>
+
+									<!-- Botones de aprobación (solo si status es COMPLETED) -->
+									<HBox visible="{= ${review>/checklist/Status} === 'COMPLETED'}" class="sapUiMediumMarginTop">
+										<Button
+											text="{i18n>reviewApprove}"
+											icon="sap-icon://accept"
+											type="Accept"
+											press="onApprove"
+											class="sapUiSmallMarginEnd"/>
+										<Button
+											text="{i18n>reviewReject}"
+											icon="sap-icon://decline"
+											type="Reject"
+											press="onReject"/>
+									</HBox>
+								</VBox>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+
+				</uxap:sections>
+			</uxap:ObjectPageLayout>
+		</content>
+	</Page>
+</mvc:View>

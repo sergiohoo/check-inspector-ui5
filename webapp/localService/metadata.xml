@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+  <edmx:DataServices m:DataServiceVersion="2.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+    <Schema Namespace="ZCHECK_INSPECTOR_SRV" xmlns="http://schemas.microsoft.com/ado/2008/09/edm" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+
+      <EntityType Name="Template">
+        <Key>
+          <PropertyRef Name="TemplateId"/>
+        </Key>
+        <Property Name="TemplateId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="Title" Type="Edm.String" MaxLength="200"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="1000"/>
+        <Property Name="Category" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Version" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ScoringEnabled" Type="Edm.Boolean"/>
+        <Property Name="MaxScore" Type="Edm.Int32"/>
+        <Property Name="PassThreshold" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="RequiresApproval" Type="Edm.Boolean"/>
+        <Property Name="QuestionCount" Type="Edm.Int32"/>
+        <Property Name="CreatedBy" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CreatedAt" Type="Edm.DateTime" sap:display-format="Date"/>
+        <Property Name="ChangedAt" Type="Edm.DateTime" sap:display-format="Date"/>
+        <NavigationProperty Name="Sections" Relationship="ZCHECK_INSPECTOR_SRV.TemplateToSections" FromRole="TemplateRole" ToRole="SectionRole"/>
+      </EntityType>
+
+      <EntityType Name="TemplateSection">
+        <Key>
+          <PropertyRef Name="TemplateId"/>
+          <PropertyRef Name="SectionId"/>
+        </Key>
+        <Property Name="SectionId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="TemplateId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="Title" Type="Edm.String" MaxLength="200"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="1000"/>
+        <Property Name="SortOrder" Type="Edm.Int32"/>
+        <Property Name="IsRequired" Type="Edm.Boolean"/>
+        <NavigationProperty Name="Questions" Relationship="ZCHECK_INSPECTOR_SRV.SectionToQuestions" FromRole="SectionRole" ToRole="QuestionRole"/>
+      </EntityType>
+
+      <EntityType Name="TemplateQuestion">
+        <Key>
+          <PropertyRef Name="TemplateId"/>
+          <PropertyRef Name="SectionId"/>
+          <PropertyRef Name="QuestionId"/>
+        </Key>
+        <Property Name="QuestionId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="SectionId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="TemplateId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="QuestionText" Type="Edm.String" MaxLength="500"/>
+        <Property Name="QuestionType" Type="Edm.String" MaxLength="40"/>
+        <Property Name="IsRequired" Type="Edm.Boolean"/>
+        <Property Name="SortOrder" Type="Edm.Int32"/>
+        <Property Name="Options" Type="Edm.String" MaxLength="2000"/>
+        <Property Name="ScoreWeight" Type="Edm.Int32"/>
+        <Property Name="CorrectAnswer" Type="Edm.String" MaxLength="200"/>
+        <Property Name="PhotoRequired" Type="Edm.Boolean"/>
+        <Property Name="HelpText" Type="Edm.String" MaxLength="1000"/>
+        <Property Name="ValidationRule" Type="Edm.String" MaxLength="200"/>
+        <Property Name="ConditionalOn" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ConditionalValue" Type="Edm.String" MaxLength="200"/>
+      </EntityType>
+
+      <EntityType Name="Checklist">
+        <Key>
+          <PropertyRef Name="ChecklistId"/>
+        </Key>
+        <Property Name="ChecklistId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="TemplateId" Type="Edm.String" MaxLength="40"/>
+        <Property Name="TemplateTitle" Type="Edm.String" MaxLength="200"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Inspector" Type="Edm.String" MaxLength="40"/>
+        <Property Name="InspectorName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="LocationId" Type="Edm.String" MaxLength="40"/>
+        <Property Name="LocationName" Type="Edm.String" MaxLength="200"/>
+        <Property Name="ReferenceObject" Type="Edm.String" MaxLength="200"/>
+        <Property Name="ReferenceType" Type="Edm.String" MaxLength="40"/>
+        <Property Name="StartedAt" Type="Edm.DateTime"/>
+        <Property Name="CompletedAt" Type="Edm.DateTime"/>
+        <Property Name="Score" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="Result" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Latitude" Type="Edm.Decimal" Precision="10" Scale="7"/>
+        <Property Name="Longitude" Type="Edm.Decimal" Precision="10" Scale="7"/>
+        <Property Name="ApprovedBy" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ApprovedAt" Type="Edm.DateTime"/>
+        <Property Name="Comments" Type="Edm.String" MaxLength="2000"/>
+        <NavigationProperty Name="Responses" Relationship="ZCHECK_INSPECTOR_SRV.ChecklistToResponses" FromRole="ChecklistRole" ToRole="ResponseRole"/>
+        <NavigationProperty Name="Attachments" Relationship="ZCHECK_INSPECTOR_SRV.ChecklistToAttachments" FromRole="ChecklistRole" ToRole="AttachmentRole"/>
+      </EntityType>
+
+      <EntityType Name="ChecklistResponse">
+        <Key>
+          <PropertyRef Name="ChecklistId"/>
+          <PropertyRef Name="ResponseId"/>
+        </Key>
+        <Property Name="ResponseId" Type="Edm.String" Nullable="false" MaxLength="60"/>
+        <Property Name="ChecklistId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="QuestionId" Type="Edm.String" MaxLength="40"/>
+        <Property Name="SectionId" Type="Edm.String" MaxLength="40"/>
+        <Property Name="QuestionText" Type="Edm.String" MaxLength="500"/>
+        <Property Name="QuestionType" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Value" Type="Edm.String" MaxLength="2000"/>
+        <Property Name="NumericValue" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="IsCompliant" Type="Edm.Boolean"/>
+        <Property Name="Score" Type="Edm.Int32"/>
+        <Property Name="Observation" Type="Edm.String" MaxLength="2000"/>
+        <Property Name="HasPhoto" Type="Edm.Boolean"/>
+        <Property Name="Timestamp" Type="Edm.DateTime"/>
+      </EntityType>
+
+      <EntityType Name="Attachment">
+        <Key>
+          <PropertyRef Name="AttachmentId"/>
+        </Key>
+        <Property Name="AttachmentId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="ChecklistId" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ResponseId" Type="Edm.String" MaxLength="60"/>
+        <Property Name="FileName" Type="Edm.String" MaxLength="200"/>
+        <Property Name="MimeType" Type="Edm.String" MaxLength="100"/>
+        <Property Name="FileSize" Type="Edm.Int32"/>
+        <Property Name="FileContent" Type="Edm.String"/>
+        <Property Name="AttachmentType" Type="Edm.String" MaxLength="40"/>
+        <Property Name="CreatedAt" Type="Edm.DateTime"/>
+      </EntityType>
+
+      <EntityType Name="Location">
+        <Key>
+          <PropertyRef Name="LocationId"/>
+        </Key>
+        <Property Name="LocationId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="200"/>
+        <Property Name="Address" Type="Edm.String" MaxLength="500"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IsActive" Type="Edm.Boolean"/>
+      </EntityType>
+
+      <EntityType Name="User">
+        <Key>
+          <PropertyRef Name="UserId"/>
+        </Key>
+        <Property Name="UserId" Type="Edm.String" Nullable="false" MaxLength="40"/>
+        <Property Name="FullName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="Email" Type="Edm.String" MaxLength="200"/>
+        <Property Name="Role" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IsActive" Type="Edm.Boolean"/>
+      </EntityType>
+
+      <!-- Associations -->
+      <Association Name="TemplateToSections">
+        <End Type="ZCHECK_INSPECTOR_SRV.Template" Multiplicity="1" Role="TemplateRole"/>
+        <End Type="ZCHECK_INSPECTOR_SRV.TemplateSection" Multiplicity="*" Role="SectionRole"/>
+        <ReferentialConstraint>
+          <Principal Role="TemplateRole"><PropertyRef Name="TemplateId"/></Principal>
+          <Dependent Role="SectionRole"><PropertyRef Name="TemplateId"/></Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <Association Name="SectionToQuestions">
+        <End Type="ZCHECK_INSPECTOR_SRV.TemplateSection" Multiplicity="1" Role="SectionRole"/>
+        <End Type="ZCHECK_INSPECTOR_SRV.TemplateQuestion" Multiplicity="*" Role="QuestionRole"/>
+        <ReferentialConstraint>
+          <Principal Role="SectionRole">
+            <PropertyRef Name="TemplateId"/>
+            <PropertyRef Name="SectionId"/>
+          </Principal>
+          <Dependent Role="QuestionRole">
+            <PropertyRef Name="TemplateId"/>
+            <PropertyRef Name="SectionId"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <Association Name="ChecklistToResponses">
+        <End Type="ZCHECK_INSPECTOR_SRV.Checklist" Multiplicity="1" Role="ChecklistRole"/>
+        <End Type="ZCHECK_INSPECTOR_SRV.ChecklistResponse" Multiplicity="*" Role="ResponseRole"/>
+        <ReferentialConstraint>
+          <Principal Role="ChecklistRole"><PropertyRef Name="ChecklistId"/></Principal>
+          <Dependent Role="ResponseRole"><PropertyRef Name="ChecklistId"/></Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <Association Name="ChecklistToAttachments">
+        <End Type="ZCHECK_INSPECTOR_SRV.Checklist" Multiplicity="1" Role="ChecklistRole"/>
+        <End Type="ZCHECK_INSPECTOR_SRV.Attachment" Multiplicity="*" Role="AttachmentRole"/>
+        <ReferentialConstraint>
+          <Principal Role="ChecklistRole"><PropertyRef Name="ChecklistId"/></Principal>
+          <Dependent Role="AttachmentRole"><PropertyRef Name="ChecklistId"/></Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <!-- Entity Container -->
+      <EntityContainer Name="ZCHECK_INSPECTOR_SRV" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="Templates" EntityType="ZCHECK_INSPECTOR_SRV.Template"/>
+        <EntitySet Name="TemplateSections" EntityType="ZCHECK_INSPECTOR_SRV.TemplateSection"/>
+        <EntitySet Name="TemplateQuestions" EntityType="ZCHECK_INSPECTOR_SRV.TemplateQuestion"/>
+        <EntitySet Name="Checklists" EntityType="ZCHECK_INSPECTOR_SRV.Checklist"/>
+        <EntitySet Name="ChecklistResponses" EntityType="ZCHECK_INSPECTOR_SRV.ChecklistResponse"/>
+        <EntitySet Name="Attachments" EntityType="ZCHECK_INSPECTOR_SRV.Attachment"/>
+        <EntitySet Name="Locations" EntityType="ZCHECK_INSPECTOR_SRV.Location"/>
+        <EntitySet Name="Users" EntityType="ZCHECK_INSPECTOR_SRV.User"/>
+
+        <AssociationSet Name="TemplateToSectionsSet" Association="ZCHECK_INSPECTOR_SRV.TemplateToSections">
+          <End EntitySet="Templates" Role="TemplateRole"/>
+          <End EntitySet="TemplateSections" Role="SectionRole"/>
+        </AssociationSet>
+        <AssociationSet Name="SectionToQuestionsSet" Association="ZCHECK_INSPECTOR_SRV.SectionToQuestions">
+          <End EntitySet="TemplateSections" Role="SectionRole"/>
+          <End EntitySet="TemplateQuestions" Role="QuestionRole"/>
+        </AssociationSet>
+        <AssociationSet Name="ChecklistToResponsesSet" Association="ZCHECK_INSPECTOR_SRV.ChecklistToResponses">
+          <End EntitySet="Checklists" Role="ChecklistRole"/>
+          <End EntitySet="ChecklistResponses" Role="ResponseRole"/>
+        </AssociationSet>
+        <AssociationSet Name="ChecklistToAttachmentsSet" Association="ZCHECK_INSPECTOR_SRV.ChecklistToAttachments">
+          <End EntitySet="Checklists" Role="ChecklistRole"/>
+          <End EntitySet="Attachments" Role="AttachmentRole"/>
+        </AssociationSet>
+
+        <FunctionImport Name="StartChecklist" ReturnType="ZCHECK_INSPECTOR_SRV.Checklist" m:HttpMethod="POST">
+          <Parameter Name="TemplateId" Type="Edm.String" Mode="In"/>
+          <Parameter Name="LocationId" Type="Edm.String" Mode="In"/>
+          <Parameter Name="ReferenceObject" Type="Edm.String" Mode="In"/>
+          <Parameter Name="ReferenceType" Type="Edm.String" Mode="In"/>
+        </FunctionImport>
+        <FunctionImport Name="CompleteChecklist" ReturnType="ZCHECK_INSPECTOR_SRV.Checklist" m:HttpMethod="POST">
+          <Parameter Name="ChecklistId" Type="Edm.String" Mode="In"/>
+        </FunctionImport>
+        <FunctionImport Name="ApproveChecklist" ReturnType="ZCHECK_INSPECTOR_SRV.Checklist" m:HttpMethod="POST">
+          <Parameter Name="ChecklistId" Type="Edm.String" Mode="In"/>
+        </FunctionImport>
+        <FunctionImport Name="RejectChecklist" ReturnType="ZCHECK_INSPECTOR_SRV.Checklist" m:HttpMethod="POST">
+          <Parameter Name="ChecklistId" Type="Edm.String" Mode="In"/>
+          <Parameter Name="Reason" Type="Edm.String" Mode="In"/>
+        </FunctionImport>
+        <FunctionImport Name="DuplicateTemplate" ReturnType="ZCHECK_INSPECTOR_SRV.Template" m:HttpMethod="POST">
+          <Parameter Name="TemplateId" Type="Edm.String" Mode="In"/>
+        </FunctionImport>
+      </EntityContainer>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

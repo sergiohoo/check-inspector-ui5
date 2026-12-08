@@ -1,0 +1,256 @@
+<mvc:View
+	controllerName="checkinspector.controller.TemplateDesigner"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	xmlns:uxap="sap.uxap">
+
+	<Page
+		id="designerPage"
+		showNavButton="true"
+		navButtonPress="onNavBack"
+		busy="{designer>/busy}">
+
+		<customHeader>
+			<Bar>
+				<contentLeft>
+					<Button icon="sap-icon://nav-back" press="onNavBack"/>
+				</contentLeft>
+				<contentMiddle>
+					<Title text="{designer>/isNew ? ${i18n>designerNewTitle} : ${i18n>designerTitle}}" level="H3"/>
+				</contentMiddle>
+				<contentRight>
+					<Button
+						text="{i18n>designerPreview}"
+						icon="sap-icon://show"
+						press="onPreview"
+						type="Default"/>
+					<Button
+						text="{i18n>designerSaveDraft}"
+						icon="sap-icon://save"
+						press="onSaveDraft"
+						type="Default"/>
+					<Button
+						text="{i18n>designerActivate}"
+						icon="sap-icon://accept"
+						press="onActivate"
+						type="Emphasized"/>
+				</contentRight>
+			</Bar>
+		</customHeader>
+
+		<content>
+			<uxap:ObjectPageLayout id="designerObjectPage" useIconTabBar="false">
+
+				<!-- Header con título y descripción editables -->
+				<uxap:headerTitle>
+					<uxap:ObjectPageDynamicHeaderTitle>
+						<uxap:heading>
+							<Input
+								value="{designer>/template/Title}"
+								placeholder="{i18n>designerTitlePlaceholder}"
+								valueLiveUpdate="true"
+								class="sapUiSmallMarginEnd"/>
+						</uxap:heading>
+						<uxap:snappedContent>
+							<Text text="{designer>/template/Title}"/>
+						</uxap:snappedContent>
+					</uxap:ObjectPageDynamicHeaderTitle>
+				</uxap:headerTitle>
+
+				<uxap:headerContent>
+					<layout:HorizontalLayout allowWrapping="true" class="sapUiSmallMargin">
+						<VBox class="sapUiMediumMarginEnd">
+							<Label text="{i18n>designerDescPlaceholder}"/>
+							<TextArea
+								value="{designer>/template/Description}"
+								rows="2"
+								width="400px"
+								growing="true"/>
+						</VBox>
+						<VBox class="sapUiMediumMarginEnd">
+							<Label text="{i18n>designerCategory}" required="true"/>
+							<Select
+								selectedKey="{designer>/template/Category}"
+								width="200px">
+								<core:Item key="SAFETY" text="{i18n>categorySafety}"/>
+								<core:Item key="QUALITY" text="{i18n>categoryQuality}"/>
+								<core:Item key="VEHICLE" text="{i18n>categoryVehicle}"/>
+								<core:Item key="RECEPTION" text="{i18n>categoryReception}"/>
+								<core:Item key="AUDIT" text="{i18n>categoryAudit}"/>
+								<core:Item key="OTHER" text="{i18n>categoryOther}"/>
+							</Select>
+						</VBox>
+					</layout:HorizontalLayout>
+				</uxap:headerContent>
+
+				<uxap:sections>
+
+					<!-- Sección: Configuración General -->
+					<uxap:ObjectPageSection title="{i18n>designerGeneral}">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection>
+								<form:SimpleForm
+									editable="true"
+									layout="ResponsiveGridLayout"
+									labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+									emptySpanXL="0" emptySpanL="0" emptySpanM="0"
+									columnsXL="2" columnsL="2" columnsM="1">
+
+									<Label text="{i18n>designerRequiresApproval}"/>
+									<Switch state="{designer>/template/RequiresApproval}" type="AcceptReject"/>
+
+									<Label text="{i18n>designerScoringEnabled}"/>
+									<Switch state="{designer>/template/ScoringEnabled}" type="AcceptReject"/>
+
+									<Label text="{i18n>designerPassThreshold}" visible="{designer>/template/ScoringEnabled}"/>
+									<Input
+										value="{designer>/template/PassThreshold}"
+										type="Number"
+										description="%"
+										visible="{designer>/template/ScoringEnabled}"
+										width="150px"/>
+								</form:SimpleForm>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+
+					<!-- Sección: Diseño del Formulario -->
+					<uxap:ObjectPageSection title="{i18n>designerSections}" id="sectionsArea">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection>
+								<VBox id="sectionsContainer" items="{path: 'designer>/sections', templateShareable: false}">
+									<Panel
+										headerText="{designer>Title}"
+										expandable="true"
+										expanded="true"
+										class="sapCheckSectionCard sapUiSmallMarginBottom">
+
+										<headerToolbar>
+											<OverflowToolbar>
+												<Title text="{designer>Title}" level="H4"/>
+												<ToolbarSpacer/>
+												<Button icon="sap-icon://arrow-top" press="onMoveSectionUp" tooltip="{i18n>designerMoveUp}"/>
+												<Button icon="sap-icon://arrow-bottom" press="onMoveSectionDown" tooltip="{i18n>designerMoveDown}"/>
+												<Button icon="sap-icon://edit" press="onEditSection" tooltip="{i18n>edit}"/>
+												<Button icon="sap-icon://delete" press="onDeleteSection" type="Reject" tooltip="{i18n>designerDeleteSection}"/>
+											</OverflowToolbar>
+										</headerToolbar>
+
+										<content>
+											<VBox class="sapUiSmallMargin">
+												<!-- Descripción de sección -->
+												<Text text="{designer>Description}" class="sapUiSmallMarginBottom" visible="{= !!${designer>Description}}"/>
+
+												<!-- Lista de preguntas -->
+												<VBox items="{path: 'designer>Questions', templateShareable: false}">
+													<VBox class="sapCheckQuestionCard">
+														<HBox alignItems="Center" justifyContent="SpaceBetween">
+															<HBox alignItems="Center">
+																<core:Icon src="{
+																	path: 'designer>QuestionType',
+																	formatter: '.formatter.questionTypeIcon'
+																}" class="sapUiSmallMarginEnd"/>
+																<VBox>
+																	<Input
+																		value="{designer>QuestionText}"
+																		placeholder="{i18n>designerQuestionText}"
+																		width="100%"/>
+																	<HBox alignItems="Center" class="sapUiTinyMarginTop">
+																		<Select
+																			selectedKey="{designer>QuestionType}"
+																			change="onQuestionTypeChange"
+																			width="180px"
+																			class="sapUiTinyMarginEnd">
+																			<core:Item key="YES_NO" text="Sí / No"/>
+																			<core:Item key="OK_NOK_NA" text="OK / No OK / N/A"/>
+																			<core:Item key="TEXT" text="Texto"/>
+																			<core:Item key="TEXTAREA" text="Texto largo"/>
+																			<core:Item key="NUMBER" text="Numérico"/>
+																			<core:Item key="SELECT" text="Selección única"/>
+																			<core:Item key="MULTI_SELECT" text="Selección múltiple"/>
+																			<core:Item key="RADIO" text="Radio buttons"/>
+																			<core:Item key="DATE" text="Fecha"/>
+																			<core:Item key="DATETIME" text="Fecha y hora"/>
+																			<core:Item key="RATING" text="Calificación"/>
+																			<core:Item key="PHOTO" text="Fotografía"/>
+																			<core:Item key="SIGNATURE" text="Firma digital"/>
+																			<core:Item key="GPS" text="Geolocalización"/>
+																			<core:Item key="BARCODE" text="Código de barras"/>
+																			<core:Item key="HEADER" text="Encabezado"/>
+																		</Select>
+																		<CheckBox text="{i18n>designerRequired}" selected="{designer>IsRequired}" class="sapUiTinyMarginEnd"/>
+																		<CheckBox text="{i18n>designerPhotoRequired}" selected="{designer>PhotoRequired}"/>
+																	</HBox>
+																</VBox>
+															</HBox>
+															<HBox>
+																<Button icon="sap-icon://arrow-top" press="onMoveQuestionUp" type="Transparent" tooltip="{i18n>designerMoveUp}"/>
+																<Button icon="sap-icon://arrow-bottom" press="onMoveQuestionDown" type="Transparent" tooltip="{i18n>designerMoveDown}"/>
+																<Button icon="sap-icon://delete" press="onDeleteQuestion" type="Transparent" tooltip="{i18n>designerDeleteQuestion}"/>
+															</HBox>
+														</HBox>
+
+														<!-- Opciones para tipos SELECT/MULTI/RADIO -->
+														<VBox visible="{= ${designer>QuestionType} === 'SELECT' || ${designer>QuestionType} === 'MULTI_SELECT' || ${designer>QuestionType} === 'RADIO'}" class="sapUiSmallMarginTop">
+															<Label text="{i18n>designerOptions}"/>
+															<Input
+																value="{designer>Options}"
+																placeholder="Opción 1|Opción 2|Opción 3"
+																description="Separar opciones con |"/>
+														</VBox>
+
+														<!-- Validación para NUMBER -->
+														<HBox visible="{= ${designer>QuestionType} === 'NUMBER'}" class="sapUiSmallMarginTop">
+															<Input value="{designer>ValidationRule}" placeholder="MIN:0|MAX:100" width="200px" description="Regla de validación"/>
+														</HBox>
+
+														<!-- Scoring -->
+														<HBox visible="{designer>/template/ScoringEnabled}" alignItems="Center" class="sapUiSmallMarginTop">
+															<Label text="{i18n>designerScoreWeight}" class="sapUiTinyMarginEnd"/>
+															<Input value="{designer>ScoreWeight}" type="Number" width="80px" class="sapUiTinyMarginEnd"/>
+															<Label text="{i18n>designerCorrectAnswer}" class="sapUiTinyMarginEnd"/>
+															<Input value="{designer>CorrectAnswer}" width="150px"/>
+														</HBox>
+
+														<!-- Help text -->
+														<Input
+															value="{designer>HelpText}"
+															placeholder="{i18n>designerHelpText}"
+															class="sapUiSmallMarginTop"
+															visible="{= !!${designer>HelpText} || false}"/>
+													</VBox>
+												</VBox>
+
+												<!-- Botón agregar pregunta -->
+												<Button
+													text="{i18n>designerAddQuestion}"
+													icon="sap-icon://add"
+													press="onAddQuestion"
+													type="Transparent"
+													class="sapCheckAddQuestionBtn sapUiSmallMarginTop"/>
+											</VBox>
+										</content>
+									</Panel>
+								</VBox>
+
+								<!-- Botón agregar sección -->
+								<Button
+									text="{i18n>designerAddSection}"
+									icon="sap-icon://add"
+									press="onAddSection"
+									type="Ghost"
+									class="sapUiSmallMargin"/>
+
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+
+				</uxap:sections>
+
+			</uxap:ObjectPageLayout>
+		</content>
+	</Page>
+</mvc:View>
