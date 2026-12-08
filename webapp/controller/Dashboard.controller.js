@@ -60,12 +60,11 @@ sap.ui.define([
 					var iPass = aChecklists.filter(function (c) { return c.Result === "PASS"; }).length;
 					var iFail = aChecklists.filter(function (c) { return c.Result === "FAIL"; }).length;
 					var iPendingResult = aChecklists.filter(function (c) { return c.Result === "PENDING"; }).length;
-					var iPending = aChecklists.filter(function (c) { return c.Status === "IN_PROGRESS" || c.Status === "DRAFT"; }).length;
 
 					var fPassRate = (iPass + iFail) > 0 ? Math.round(iPass / (iPass + iFail) * 100) : 0;
 					oDashModel.setProperty("/passRate", fPassRate);
 					oDashModel.setProperty("/passRateColor", fPassRate >= 80 ? "Good" : fPassRate >= 50 ? "Critical" : "Error");
-					oDashModel.setProperty("/pendingCount", iPending);
+					oDashModel.setProperty("/pendingCount", iPendingResult);
 					oDashModel.setProperty("/passCount", iPass);
 					oDashModel.setProperty("/failCount", iFail);
 					oDashModel.setProperty("/pendingResultCount", iPendingResult);
