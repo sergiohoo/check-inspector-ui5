@@ -39,7 +39,7 @@ sap.ui.define([
 	}
 
 	/**
-	 * Moves the sample data so that the latest inspection happened one hour ago.
+	 * Moves the sample data so that the latest inspection finished 20 minutes ago.
 	 * One common delta keeps the order and intervals between all /Date(ms)/ values;
 	 * DATE/DATETIME answers (plain strings) move by the equivalent whole days.
 	 */
@@ -49,7 +49,7 @@ sap.ui.define([
 			mData[sSet] = oMockServer.getEntitySetData(sSet);
 		});
 		var iNow = Date.now();
-		var iDelta = iNow - 60 * 60 * 1000 - findLatestTimestamp(mData.Checklists);
+		var iDelta = iNow - 20 * 60 * 1000 - findLatestTimestamp(mData.Checklists);
 		var iAnswerDays = Math.round((iNow - ANSWER_ANCHOR) / DAY);
 
 		ENTITY_SETS.forEach(function (sSet) {

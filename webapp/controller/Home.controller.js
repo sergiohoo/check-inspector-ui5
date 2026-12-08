@@ -55,9 +55,11 @@ sap.ui.define([
 						return c.Status === "COMPLETED" && !c.ApprovedBy;
 					}).length;
 
-					// Completadas hoy (simulamos con las más recientes)
+					// Completed today: finished checklists whose completion date is today (browser time zone)
+					var oStartOfToday = new Date();
+					oStartOfToday.setHours(0, 0, 0, 0);
 					var iToday = aChecklists.filter(function (c) {
-						return c.Status === "COMPLETED" || c.Status === "APPROVED";
+						return (c.Status === "COMPLETED" || c.Status === "APPROVED") && c.CompletedAt && c.CompletedAt >= oStartOfToday;
 					}).length;
 
 					// Score promedio
