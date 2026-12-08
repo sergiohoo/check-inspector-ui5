@@ -20,22 +20,22 @@
 
 				<Label text="{i18n>designerQuestionType}" required="true"/>
 				<Select id="qeQuestionType" selectedKey="OK_NOK_NA" change="onQETypeChange">
-					<core:Item key="YES_NO" text="Sí / No"/>
-					<core:Item key="OK_NOK_NA" text="OK / No OK / N/A"/>
-					<core:Item key="TEXT" text="Texto"/>
-					<core:Item key="TEXTAREA" text="Texto largo"/>
-					<core:Item key="NUMBER" text="Numérico"/>
-					<core:Item key="SELECT" text="Selección única"/>
-					<core:Item key="MULTI_SELECT" text="Selección múltiple"/>
-					<core:Item key="RADIO" text="Radio buttons"/>
-					<core:Item key="DATE" text="Fecha"/>
-					<core:Item key="DATETIME" text="Fecha y hora"/>
-					<core:Item key="RATING" text="Calificación"/>
-					<core:Item key="PHOTO" text="Fotografía"/>
-					<core:Item key="SIGNATURE" text="Firma digital"/>
-					<core:Item key="GPS" text="Geolocalización"/>
-					<core:Item key="BARCODE" text="Código de barras"/>
-					<core:Item key="HEADER" text="Encabezado"/>
+					<core:Item key="YES_NO" text="{i18n>qtYesNo}"/>
+					<core:Item key="OK_NOK_NA" text="{i18n>qtOkNokNa}"/>
+					<core:Item key="TEXT" text="{i18n>qtText}"/>
+					<core:Item key="TEXTAREA" text="{i18n>qtTextArea}"/>
+					<core:Item key="NUMBER" text="{i18n>qtNumber}"/>
+					<core:Item key="SELECT" text="{i18n>qtSelect}"/>
+					<core:Item key="MULTI_SELECT" text="{i18n>qtMultiSelect}"/>
+					<core:Item key="RADIO" text="{i18n>qtRadio}"/>
+					<core:Item key="DATE" text="{i18n>qtDate}"/>
+					<core:Item key="DATETIME" text="{i18n>qtDateTime}"/>
+					<core:Item key="RATING" text="{i18n>qtRating}"/>
+					<core:Item key="PHOTO" text="{i18n>qtPhoto}"/>
+					<core:Item key="SIGNATURE" text="{i18n>qtSignature}"/>
+					<core:Item key="GPS" text="{i18n>qtGps}"/>
+					<core:Item key="BARCODE" text="{i18n>qtBarcode}"/>
+					<core:Item key="HEADER" text="{i18n>qtHeader}"/>
 				</Select>
 
 				<Label text="{i18n>designerRequired}"/>
@@ -48,7 +48,7 @@
 				<Input id="qeHelpText" value="" placeholder="{i18n>designerHelpText}"/>
 
 				<Label text="{i18n>designerOptions}" id="qeOptionsLabel"/>
-				<Input id="qeOptions" value="" placeholder="Opción 1|Opción 2|Opción 3"/>
+				<Input id="qeOptions" value="" placeholder="{i18n>designerOptionsPlaceholder}"/>
 
 				<Label text="{i18n>designerScoreWeight}"/>
 				<Input id="qeScoreWeight" value="0" type="Number"/>

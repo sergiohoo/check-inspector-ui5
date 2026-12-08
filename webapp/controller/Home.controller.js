@@ -35,6 +35,7 @@ sap.ui.define([
 		 * Carga datos resumidos para el home
 		 */
 		_loadDashboardData: function () {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oModel = this.getOwnerComponent().getModel();
 			var oHomeModel = this.getView().getModel("home");
 
@@ -97,9 +98,9 @@ sap.ui.define([
 
 					oHomeModel.setProperty("/pendingCount", iPending);
 					oHomeModel.setProperty("/pendingColor", iPending > 0 ? "Critical" : "Good");
-					oHomeModel.setProperty("/pendingSubheader", iPending > 0 ? "Requiere atención" : "Al día");
+					oHomeModel.setProperty("/pendingSubheader", iPending > 0 ? oBundle.getText("homeNeedsAttention") : oBundle.getText("homeUpToDate"));
 					oHomeModel.setProperty("/approvalCount", iApprovals);
-					oHomeModel.setProperty("/approvalSubheader", iApprovals > 0 ? "Por revisar" : "Sin pendientes");
+					oHomeModel.setProperty("/approvalSubheader", iApprovals > 0 ? oBundle.getText("homeToReview") : oBundle.getText("homeNothingPending"));
 					oHomeModel.setProperty("/completedTodayCount", iToday);
 					oHomeModel.setProperty("/averageScore", fAvg);
 					oHomeModel.setProperty("/avgScoreColor", fAvg >= 80 ? "Good" : fAvg >= 50 ? "Critical" : "Error");

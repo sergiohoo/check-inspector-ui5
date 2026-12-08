@@ -63,7 +63,7 @@ sap.ui.define([
 			});
 			oDesignerModel.setProperty("/sections", [{
 				SectionId: "SEC_NEW_1",
-				Title: "Sección 1",
+				Title: this.getOwnerComponent().getModel("i18n").getResourceBundle().getText("designerDefaultSection"),
 				Description: "",
 				SortOrder: 1,
 				IsRequired: true,
@@ -75,6 +75,7 @@ sap.ui.define([
 		 * Carga una plantilla existente con sus secciones y preguntas
 		 */
 		_loadTemplate: function (sTemplateId) {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oModel = this.getOwnerComponent().getModel();
 			var oDesignerModel = this.getView().getModel("designer");
 
@@ -106,7 +107,7 @@ sap.ui.define([
 				}.bind(this),
 				error: function () {
 					oDesignerModel.setProperty("/busy", false);
-					MessageBox.error("Error al cargar la plantilla");
+					MessageBox.error(oBundle.getText("designerLoadError"));
 				}
 			});
 		},
@@ -187,13 +188,14 @@ sap.ui.define([
 		 * Agregar nueva sección
 		 */
 		onAddSection: function () {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oDesignerModel = this.getView().getModel("designer");
 			var aSections = oDesignerModel.getProperty("/sections");
 			_iSectionCounter++;
 
 			aSections.push({
 				SectionId: "SEC_NEW_" + _iSectionCounter,
-				Title: "Nueva Sección " + (aSections.length + 1),
+				Title: oBundle.getText("designerNewSection", [aSections.length + 1]),
 				Description: "",
 				SortOrder: aSections.length + 1,
 				IsRequired: true,
@@ -473,12 +475,12 @@ sap.ui.define([
 			aSections.forEach(function (s) { iQuestions += s.Questions.length; });
 
 			if (!oTemplate.Title) {
-				MessageBox.warning("Debe ingresar un título para la plantilla");
+				MessageBox.warning(oBundle.getText("designerTitleRequired"));
 				return;
 			}
 
 			if (iQuestions === 0) {
-				MessageBox.warning("La plantilla debe tener al menos una pregunta");
+				MessageBox.warning(oBundle.getText("designerNoQuestions"));
 				return;
 			}
 
@@ -491,9 +493,10 @@ sap.ui.define([
 		 * Vista previa de la plantilla
 		 */
 		onPreview: function () {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oDesignerModel = this.getView().getModel("designer");
 			var aSections = oDesignerModel.getProperty("/sections");
-			var sTitle = oDesignerModel.getProperty("/template/Title") || "Sin título";
+			var sTitle = oDesignerModel.getProperty("/template/Title") || oBundle.getText("designerUntitled");
 
 			// Construir contenido de preview
 			var aContent = [];
@@ -507,7 +510,7 @@ sap.ui.define([
 					var oVBox = new sap.m.VBox({ class: "sapUiSmallMarginBottom sapUiSmallMarginBegin" });
 
 					// Título de pregunta
-					var sLabel = oQuestion.QuestionText || "(Sin texto)";
+					var sLabel = oQuestion.QuestionText || oBundle.getText("designerNoText");
 					if (oQuestion.IsRequired) { sLabel += " *"; }
 					oVBox.addItem(new sap.m.Label({ text: sLabel, design: "Bold" }));
 
@@ -516,25 +519,25 @@ sap.ui.define([
 						case "YES_NO":
 							oVBox.addItem(new sap.m.SegmentedButton({
 								items: [
-									new sap.m.SegmentedButtonItem({ text: "Sí", key: "YES" }),
-									new sap.m.SegmentedButtonItem({ text: "No", key: "NO" })
+									new sap.m.SegmentedButtonItem({ text: oBundle.getText("yes"), key: "YES" }),
+									new sap.m.SegmentedButtonItem({ text: oBundle.getText("no"), key: "NO" })
 								]
 							}));
 							break;
 						case "OK_NOK_NA":
 							oVBox.addItem(new sap.m.SegmentedButton({
 								items: [
-									new sap.m.SegmentedButtonItem({ text: "OK", key: "OK" }),
-									new sap.m.SegmentedButtonItem({ text: "No OK", key: "NOK" }),
-									new sap.m.SegmentedButtonItem({ text: "N/A", key: "NA" })
+									new sap.m.SegmentedButtonItem({ text: oBundle.getText("ok"), key: "OK" }),
+									new sap.m.SegmentedButtonItem({ text: oBundle.getText("nok"), key: "NOK" }),
+									new sap.m.SegmentedButtonItem({ text: oBundle.getText("na"), key: "NA" })
 								]
 							}));
 							break;
 						case "TEXT":
-							oVBox.addItem(new sap.m.Input({ placeholder: "Escribir respuesta..." }));
+							oVBox.addItem(new sap.m.Input({ placeholder: oBundle.getText("placeholderAnswerLong") }));
 							break;
 						case "TEXTAREA":
-							oVBox.addItem(new sap.m.TextArea({ placeholder: "Escribir respuesta...", rows: 3, width: "100%" }));
+							oVBox.addItem(new sap.m.TextArea({ placeholder: oBundle.getText("placeholderAnswerLong"), rows: 3, width: "100%" }));
 							break;
 						case "NUMBER":
 							oVBox.addItem(new sap.m.Input({ type: "Number", placeholder: "0" }));
@@ -553,16 +556,16 @@ sap.ui.define([
 							oVBox.addItem(new sap.m.DatePicker({ width: "200px" }));
 							break;
 						case "PHOTO":
-							oVBox.addItem(new sap.m.Button({ text: "Tomar foto", icon: "sap-icon://camera" }));
+							oVBox.addItem(new sap.m.Button({ text: oBundle.getText("execTakePhoto"), icon: "sap-icon://camera" }));
 							break;
 						case "SIGNATURE":
-							oVBox.addItem(new sap.m.Button({ text: "Firmar", icon: "sap-icon://signature" }));
+							oVBox.addItem(new sap.m.Button({ text: oBundle.getText("execSign"), icon: "sap-icon://signature" }));
 							break;
 						case "HEADER":
 							// Solo título, ya se mostró arriba
 							break;
 						default:
-							oVBox.addItem(new sap.m.Input({ placeholder: "Respuesta" }));
+							oVBox.addItem(new sap.m.Input({ placeholder: oBundle.getText("placeholderAnswer") }));
 					}
 
 					if (oQuestion.HelpText) {

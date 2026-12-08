@@ -76,7 +76,7 @@ sap.ui.define([
 				}.bind(this),
 				error: function () {
 					oReviewModel.setProperty("/busy", false);
-					MessageBox.error("No se pudo cargar la inspección");
+					MessageBox.error(oBundle.getText("msgReviewLoadError"));
 				}
 			});
 		},
@@ -85,6 +85,7 @@ sap.ui.define([
 		 * Carga respuestas y las agrupa por sección
 		 */
 		_loadResponses: function (sChecklistId) {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oModel = this.getOwnerComponent().getModel();
 			var oReviewModel = this.getView().getModel("review");
 			var oChecklist = oReviewModel.getProperty("/checklist");
@@ -132,7 +133,7 @@ sap.ui.define([
 							// Agregar respuestas sin sección conocida
 							if (mBySectionId["unknown"]) {
 								aGrouped.push({
-									sectionTitle: "Otras respuestas",
+									sectionTitle: oBundle.getText("reviewOtherResponses"),
 									responses: mBySectionId["unknown"]
 								});
 							}
@@ -140,7 +141,7 @@ sap.ui.define([
 							// Si no hay secciones, crear una genérica
 							if (aGrouped.length === 0 && aResponses.length > 0) {
 								aGrouped.push({
-									sectionTitle: "Respuestas",
+									sectionTitle: oBundle.getText("reviewResponses"),
 									responses: aResponses
 								});
 							}
@@ -151,7 +152,7 @@ sap.ui.define([
 						error: function () {
 							// Fallback: una sola sección
 							oReviewModel.setProperty("/groupedResponses", [{
-								sectionTitle: "Respuestas",
+								sectionTitle: oBundle.getText("reviewResponses"),
 								responses: aResponses
 							}]);
 							oReviewModel.setProperty("/busy", false);
@@ -207,7 +208,7 @@ sap.ui.define([
 			var oReviewModel = this.getView().getModel("review");
 			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 
-			MessageBox.confirm("¿Desea aprobar esta inspección?", {
+			MessageBox.confirm(oBundle.getText("msgConfirmApprove"), {
 				onClose: function (sAction) {
 					if (sAction === MessageBox.Action.OK) {
 						oReviewModel.setProperty("/checklist/Status", "APPROVED");
@@ -253,7 +254,7 @@ sap.ui.define([
 					press: function () {
 						var sReason = oTextArea.getValue();
 						if (!sReason) {
-							MessageBox.warning("Debe ingresar un motivo de rechazo");
+							MessageBox.warning(oBundle.getText("msgRejectReasonRequired"));
 							return;
 						}
 						oReviewModel.setProperty("/checklist/Status", "REJECTED");

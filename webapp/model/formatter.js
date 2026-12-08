@@ -209,23 +209,24 @@ sap.ui.define([
 		 * Retorna texto del tipo de pregunta
 		 */
 		questionTypeText: function (sType) {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var mTypes = {
-				"YES_NO": "Sí / No",
-				"OK_NOK_NA": "OK / No OK / N/A",
-				"TEXT": "Texto",
-				"TEXTAREA": "Texto largo",
-				"NUMBER": "Numérico",
-				"SELECT": "Selección única",
-				"MULTI_SELECT": "Selección múltiple",
-				"RADIO": "Radio buttons",
-				"DATE": "Fecha",
-				"DATETIME": "Fecha y hora",
-				"RATING": "Calificación",
-				"PHOTO": "Fotografía",
-				"SIGNATURE": "Firma digital",
-				"GPS": "Geolocalización",
-				"BARCODE": "Código de barras",
-				"HEADER": "Encabezado"
+				"YES_NO": oBundle.getText("qtYesNo"),
+				"OK_NOK_NA": oBundle.getText("qtOkNokNa"),
+				"TEXT": oBundle.getText("qtText"),
+				"TEXTAREA": oBundle.getText("qtTextArea"),
+				"NUMBER": oBundle.getText("qtNumber"),
+				"SELECT": oBundle.getText("qtSelect"),
+				"MULTI_SELECT": oBundle.getText("qtMultiSelect"),
+				"RADIO": oBundle.getText("qtRadio"),
+				"DATE": oBundle.getText("qtDate"),
+				"DATETIME": oBundle.getText("qtDateTime"),
+				"RATING": oBundle.getText("qtRating"),
+				"PHOTO": oBundle.getText("qtPhoto"),
+				"SIGNATURE": oBundle.getText("qtSignature"),
+				"GPS": oBundle.getText("qtGps"),
+				"BARCODE": oBundle.getText("qtBarcode"),
+				"HEADER": oBundle.getText("qtHeader")
 			};
 			return mTypes[sType] || sType;
 		},

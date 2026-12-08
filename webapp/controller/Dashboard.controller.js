@@ -38,6 +38,7 @@ sap.ui.define([
 		 * Carga y calcula todos los datos del dashboard
 		 */
 		_loadData: function () {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oModel = this.getOwnerComponent().getModel();
 			var oDashModel = this.getView().getModel("dash");
 
@@ -93,7 +94,7 @@ sap.ui.define([
 					// Inspecciones por ubicación
 					var mByLocation = {};
 					aChecklists.forEach(function (c) {
-						var sLoc = c.LocationName || "Sin ubicación";
+						var sLoc = c.LocationName || oBundle.getText("dashNoLocation");
 						mByLocation[sLoc] = (mByLocation[sLoc] || 0) + 1;
 					});
 					var aByLocation = Object.keys(mByLocation).map(function (loc) {

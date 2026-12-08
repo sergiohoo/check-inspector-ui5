@@ -29,7 +29,7 @@
 
 				<!-- KPI Tiles -->
 				<layout:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
-					<GenericTile header="Total Inspecciones" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+					<GenericTile header="{i18n>dashTotalInspections}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
 						<TileContent>
 							<NumericContent value="{dash>/totalInspections}" icon="sap-icon://checklist-item"/>
 						</TileContent>
@@ -39,12 +39,12 @@
 							<NumericContent value="{dash>/avgScore}" scale="%" valueColor="{dash>/avgScoreColor}" icon="sap-icon://performance"/>
 						</TileContent>
 					</GenericTile>
-					<GenericTile header="Tasa de Aprobación" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+					<GenericTile header="{i18n>dashPassRate}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
 						<TileContent>
 							<NumericContent value="{dash>/passRate}" scale="%" valueColor="{dash>/passRateColor}" icon="sap-icon://accept"/>
 						</TileContent>
 					</GenericTile>
-					<GenericTile header="Pendientes" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+					<GenericTile header="{i18n>dashPending}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
 						<TileContent>
 							<NumericContent value="{dash>/pendingCount}" valueColor="Critical" icon="sap-icon://pending"/>
 						</TileContent>

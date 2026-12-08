@@ -41,7 +41,7 @@
 							change="onTemplateSelect"
 							width="100%"
 							class="sapUiSmallMarginBottom">
-							<core:Item key="" text="-- Seleccionar --"/>
+							<core:Item key="" text="{i18n>selectOption}"/>
 						</Select>
 
 						<Label text="{i18n>execSelectLocation}" required="true"/>
@@ -50,7 +50,7 @@
 							selectedKey="{exec>/selectedLocationId}"
 							width="100%"
 							class="sapUiSmallMarginBottom">
-							<core:Item key="" text="-- Seleccionar --"/>
+							<core:Item key="" text="{i18n>selectOption}"/>
 						</Select>
 
 						<Label text="{i18n>execReferenceType}"/>

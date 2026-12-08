@@ -91,6 +91,7 @@ sap.ui.define([
 		 * Carga opciones de selección (plantillas y ubicaciones)
 		 */
 		_loadSelectOptions: function () {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oModel = this.getOwnerComponent().getModel();
 			var oTemplateSelect = this.byId("templateSelect");
 			var oLocationSelect = this.byId("locationSelect");
@@ -100,11 +101,11 @@ sap.ui.define([
 				filters: [new Filter("Status", "EQ", "ACTIVE")],
 				success: function (oData) {
 					oTemplateSelect.removeAllItems();
-					oTemplateSelect.addItem(new Item({ key: "", text: "-- Seleccionar --" }));
+					oTemplateSelect.addItem(new Item({ key: "", text: oBundle.getText("selectOption") }));
 					oData.results.forEach(function (t) {
 						oTemplateSelect.addItem(new Item({
 							key: t.TemplateId,
-							text: t.Title + " (" + t.QuestionCount + " preguntas)"
+							text: t.Title + " (" + oBundle.getText("templateQuestionCount", [t.QuestionCount]) + ")"
 						}));
 					});
 				}
@@ -115,7 +116,7 @@ sap.ui.define([
 				filters: [new Filter("IsActive", "EQ", true)],
 				success: function (oData) {
 					oLocationSelect.removeAllItems();
-					oLocationSelect.addItem(new Item({ key: "", text: "-- Seleccionar --" }));
+					oLocationSelect.addItem(new Item({ key: "", text: oBundle.getText("selectOption") }));
 					oData.results.forEach(function (l) {
 						oLocationSelect.addItem(new Item({ key: l.LocationId, text: l.Name }));
 					});
@@ -150,16 +151,17 @@ sap.ui.define([
 		 * Inicia la inspección
 		 */
 		onStartInspection: function () {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oExecModel = this.getView().getModel("exec");
 			var sTemplateId = oExecModel.getProperty("/selectedTemplateId");
 			var sLocationId = oExecModel.getProperty("/selectedLocationId");
 
 			if (!sTemplateId) {
-				MessageBox.warning("Debe seleccionar una plantilla");
+				MessageBox.warning(oBundle.getText("msgSelectTemplate"));
 				return;
 			}
 			if (!sLocationId) {
-				MessageBox.warning("Debe seleccionar una ubicación");
+				MessageBox.warning(oBundle.getText("msgSelectLocation"));
 				return;
 			}
 
@@ -174,6 +176,7 @@ sap.ui.define([
 		 * Carga plantilla y renderiza las secciones
 		 */
 		_startInspection: function (sTemplateId) {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oModel = this.getOwnerComponent().getModel();
 			var oExecModel = this.getView().getModel("exec");
 
@@ -213,7 +216,7 @@ sap.ui.define([
 							oExecModel.setProperty("/totalSections", aSectionsWithQ.length);
 							oExecModel.setProperty("/inspectionStarted", true);
 							oExecModel.setProperty("/title",
-								oModel.getProperty("/Templates('" + sTemplateId + "')/Title") || "Inspección");
+								oModel.getProperty("/Templates('" + sTemplateId + "')/Title") || oBundle.getText("defaultInspectionTitle"));
 							oExecModel.setProperty("/busy", false);
 
 							// Renderizar páginas de secciones
@@ -335,7 +338,7 @@ sap.ui.define([
 
 				case "TEXT":
 					oControl = new Input({
-						placeholder: "Escribir respuesta...",
+						placeholder: oBundle.getText("placeholderAnswerLong"),
 						width: "100%",
 						change: function (oEvt) {
 							that._setResponse(sQuestionId, oEvt.getSource().getValue());
@@ -345,7 +348,7 @@ sap.ui.define([
 
 				case "TEXTAREA":
 					oControl = new TextArea({
-						placeholder: "Escribir respuesta...",
+						placeholder: oBundle.getText("placeholderAnswerLong"),
 						rows: 3,
 						width: "100%",
 						change: function (oEvt) {
@@ -372,7 +375,7 @@ sap.ui.define([
 							that._setResponse(sQuestionId, oEvt.getParameter("selectedItem").getKey());
 						}
 					});
-					oControl.addItem(new Item({ key: "", text: "-- Seleccionar --" }));
+					oControl.addItem(new Item({ key: "", text: oBundle.getText("selectOption") }));
 					(oQuestion.Options || "").split("|").forEach(function (opt) {
 						if (opt.trim()) {
 							oControl.addItem(new Item({ key: opt.trim(), text: opt.trim() }));
@@ -475,14 +478,14 @@ sap.ui.define([
 						icon: "sap-icon://bar-code",
 						press: function () {
 							that._setResponse(sQuestionId, "BARCODE-" + Date.now().toString().slice(-8));
-							MessageToast.show("Código escaneado (simulado)");
+							MessageToast.show(oBundle.getText("msgBarcodeScanned"));
 						}
 					});
 					break;
 
 				default:
 					oControl = new Input({
-						placeholder: "Respuesta",
+						placeholder: oBundle.getText("placeholderAnswer"),
 						width: "100%",
 						change: function (oEvt) {
 							that._setResponse(sQuestionId, oEvt.getSource().getValue());
@@ -545,38 +548,41 @@ sap.ui.define([
 		 * Simula captura de foto
 		 */
 		_capturePhoto: function (sQuestionId) {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			// En producción usaría navigator.mediaDevices.getUserMedia o input file
 			this._setResponse(sQuestionId, "photo_" + Date.now() + ".jpg");
-			MessageToast.show("Foto capturada (simulado)");
+			MessageToast.show(oBundle.getText("msgPhotoCaptured"));
 		},
 
 		/**
 		 * Simula captura de firma
 		 */
 		_captureSignature: function (sQuestionId) {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			this._setResponse(sQuestionId, "signature_" + Date.now() + ".png");
-			MessageToast.show("Firma capturada (simulado)");
+			MessageToast.show(oBundle.getText("msgSignatureCaptured"));
 		},
 
 		/**
 		 * Captura GPS
 		 */
 		_captureGPS: function (sQuestionId) {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			if (navigator.geolocation) {
 				navigator.geolocation.getCurrentPosition(
 					function (pos) {
 						this._setResponse(sQuestionId, pos.coords.latitude + "," + pos.coords.longitude);
-						MessageToast.show("Ubicación capturada");
+						MessageToast.show(oBundle.getText("msgLocationCaptured"));
 					}.bind(this),
 					function () {
 						// Simulamos coordenadas de Santiago
 						this._setResponse(sQuestionId, "-33.4489,-70.6693");
-						MessageToast.show("Ubicación capturada (simulada)");
+						MessageToast.show(oBundle.getText("msgLocationCapturedSim"));
 					}.bind(this)
 				);
 			} else {
 				this._setResponse(sQuestionId, "-33.4489,-70.6693");
-				MessageToast.show("Ubicación capturada (simulada)");
+				MessageToast.show(oBundle.getText("msgLocationCapturedSim"));
 			}
 		},
 
@@ -687,9 +693,9 @@ sap.ui.define([
 
 			if (aMissing.length > 0) {
 				MessageBox.warning(
-					"Faltan " + aMissing.length + " preguntas obligatorias por responder:\n\n• " +
+					oBundle.getText("msgMissingRequired", [aMissing.length]) + "\n\n• " +
 					aMissing.slice(0, 5).join("\n• ") +
-					(aMissing.length > 5 ? "\n• ... y " + (aMissing.length - 5) + " más" : "")
+					(aMissing.length > 5 ? "\n• " + oBundle.getText("msgAndMore", [aMissing.length - 5]) : "")
 				);
 				return;
 			}
@@ -707,6 +713,7 @@ sap.ui.define([
 		 * Calcula score y completa la inspección
 		 */
 		_calculateScoreAndComplete: function () {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oExecModel = this.getView().getModel("exec");
 			var aSections = oExecModel.getProperty("/sections");
 			var oResponses = oExecModel.getProperty("/responses");
@@ -737,9 +744,9 @@ sap.ui.define([
 			var sResult = fScorePercent >= 80 ? "PASS" : "FAIL";
 
 			// Mostrar resultado
-			var sMessage = "Inspección completada\n\n" +
-				"Puntaje: " + fScorePercent.toFixed(1) + "%\n" +
-				"Resultado: " + (sResult === "PASS" ? "✓ APROBADO" : "✗ REPROBADO");
+			var sMessage = oBundle.getText("msgInspectionCompleted") + "\n\n" +
+				oBundle.getText("msgScoreLine", [fScorePercent.toFixed(1)]) + "\n" +
+				oBundle.getText("msgResultLine", [sResult === "PASS" ? oBundle.getText("resultPassedLabel") : oBundle.getText("resultFailedLabel")]);
 
 			var sIcon = sResult === "PASS" ? MessageBox.Icon.SUCCESS : MessageBox.Icon.ERROR;
 
@@ -762,9 +769,10 @@ sap.ui.define([
 		},
 
 		onNavBack: function () {
+			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			var oExecModel = this.getView().getModel("exec");
 			if (oExecModel.getProperty("/inspectionStarted")) {
-				MessageBox.confirm("¿Desea salir? El progreso no guardado se perderá.", {
+				MessageBox.confirm(oBundle.getText("msgConfirmLeave"), {
 					onClose: function (sAction) {
 						if (sAction === MessageBox.Action.OK) {
 							this.getOwnerComponent().getRouter().navTo("home");

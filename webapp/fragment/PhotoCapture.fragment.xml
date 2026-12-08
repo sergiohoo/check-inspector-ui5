@@ -14,19 +14,19 @@
 					size="4rem"
 					color="#bbb"
 					class="sapUiMediumMarginBottom"/>
-				<Text text="Toque para tomar una foto o seleccionar un archivo" class="sapUiSmallMarginBottom"/>
+				<Text text="{i18n>photoTapHint}" class="sapUiSmallMarginBottom"/>
 				<Button
 					text="{i18n>execTakePhoto}"
 					icon="sap-icon://camera"
 					type="Emphasized"
 					press="onCapturePhoto"/>
-				<Text text="o" class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+				<Text text="{i18n>photoOr}" class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
 				<u:FileUploader
 					xmlns:u="sap.ui.unified"
 					id="photoFileUploader"
 					fileType="jpg,jpeg,png"
 					change="onPhotoFileSelected"
-					buttonText="Seleccionar archivo"
+					buttonText="{i18n>photoSelectFile}"
 					icon="sap-icon://open-folder"/>
 			</VBox>
 		</content>

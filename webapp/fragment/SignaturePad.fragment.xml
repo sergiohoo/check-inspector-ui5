@@ -10,14 +10,14 @@
 		contentHeight="350px">
 		<content>
 			<VBox alignItems="Center" class="sapUiSmallMargin">
-				<Text text="Firme en el recuadro con el dedo o el mouse" class="sapUiSmallMarginBottom"/>
+				<Text text="{i18n>signHint}" class="sapUiSmallMarginBottom"/>
 				<html:canvas
 					id="signatureCanvas"
 					width="400"
 					height="200"
 					class="sapCheckSignatureCanvas"/>
 				<Button
-					text="Limpiar firma"
+					text="{i18n>signClear}"
 					icon="sap-icon://eraser"
 					press="onClearSignature"
 					type="Transparent"

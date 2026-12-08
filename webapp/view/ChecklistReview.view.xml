@@ -137,7 +137,7 @@
 													class="sapUiSmallMarginTop"
 													densityAware="false"
 													decorative="false"
-													alt="Firma"
+													alt="{i18n>reviewSignatureAlt}"
 													visible="{= ${review>QuestionType} === 'SIGNATURE' &amp;&amp; !!${review>Value}}"/>
 											</VBox>
 										</VBox>
