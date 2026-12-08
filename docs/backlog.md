@@ -34,12 +34,12 @@ Formato: `ID · título · origen · prioridad · esfuerzo · nota`. Lo que est�
 - BC-39 · Con `ui5 serve` (npm start) el navegador pide Component-preload.js que no existe en webapp/ (404 inofensivo, UI5 carga los archivos sueltos); en el sitio compilado no ocurre · CI-03 · Baja · S
 - BC-40 · Mensaje "Permissions policy violation: unload is not allowed" en consola (viene de OpenUI5 ResizeHandler, no del proyecto); es informativo en Edge/Chrome recientes · CI-03 · Baja · —
 - BC-41 · docs/estado_actual.md y docs/plan_de_trabajo.md contienen rutas locales (<user home>...) y _private/ las excluye solo en disco; revisar antes de hacer público el repo · CI-03 · Media · S
-- BC-42 · Capturas del README: comprobar que la ruta de ejecución muestre foto y firma (puede requerir otro checklist o desplazamiento) · CI-05a · Baja · S
 - BC-47 · El tema sap_horizon de 1.120 no expone las variables CSS `--sap*` en la página, así que las reglas de style.css que usan `var(--sap…)` sin valor de respaldo no tienen efecto; revisar el resto de style.css · CI-05pre2 · Media · S
 
 ## Resueltos
 - BC-35 · Fechas del mockdata: `mockserver.js` las desplaza al iniciar para que la inspección más reciente quede 1 h en el pasado (CI-05pre)
 - BC-36 · "Control Panel" → "Overview" en inglés (CI-05pre)
+- BC-42 · Capturas del README hechas (CI-05c). La vista de ejecución no muestra fotos ni firmas, solo los botones "Take Photo"/"Sign"; las imágenes reales se ven en la revisión
 - BC-43 · Dashboard: "Pending" y el gráfico Pass/Fail/Pending usan la misma regla (Result = PENDING, 7 de 15) (CI-05pre)
 - BC-44 · Contraste: naranja del Dashboard con `--sapCriticalTextColor` (5,17:1 sobre blanco; antes 3,36:1) (CI-05pre)
 - BC-45 · Números del Dashboard (PASS verde, FAIL rojo, Pending naranja): clases con tokens `--sap*TextColor` y valor de respaldo de Horizon (CI-05pre2)
