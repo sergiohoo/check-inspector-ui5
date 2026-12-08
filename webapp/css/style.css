@@ -26,16 +26,17 @@
 }
 
 .sapCheckTileNumberSuccess {
-	color: var(--sapPositiveColor) !important;
+	color: var(--sapPositiveTextColor, #256f3a) !important;
 }
 
 .sapCheckTileNumberError {
-	color: var(--sapNegativeColor) !important;
+	color: var(--sapNegativeTextColor, #aa0808) !important;
 }
 
-/* Horizon text-critical token: 5.17:1 on white (sapCriticalColor #e76500 is only 3.36:1) */
+/* Horizon text tokens with their sap_horizon values as fallback: the theme does not expose the CSS variables
+   in this UI5 version. On white: green 6.15:1, red 7.64:1, orange 5.17:1 (sapCriticalColor #e76500 is only 3.36:1). */
 .sapCheckTileNumberWarning {
-	color: var(--sapCriticalTextColor) !important;
+	color: var(--sapCriticalTextColor, #b44f00) !important;
 }
 
 .sapCheckTileNumberInfo {
