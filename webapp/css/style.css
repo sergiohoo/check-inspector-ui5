@@ -33,8 +33,9 @@
 	color: var(--sapNegativeColor) !important;
 }
 
+/* Horizon text-critical token: 5.17:1 on white (sapCriticalColor #e76500 is only 3.36:1) */
 .sapCheckTileNumberWarning {
-	color: var(--sapCriticalColor) !important;
+	color: var(--sapCriticalTextColor) !important;
 }
 
 .sapCheckTileNumberInfo {
