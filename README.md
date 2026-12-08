@@ -13,7 +13,19 @@ Runs entirely in your browser (OpenUI5 1.120.51, Horizon theme). All data is sim
 
 ## Screenshots
 
-<!-- screenshots go here: home, template designer, checklist execution (photo + signature), checklist review with images, dashboard. Generated after CI-05pre is merged (scripts/capture-screenshots.mjs). -->
+| | |
+|---|---|
+| ![Home overview with four KPI tiles and the latest inspections](docs/images/01-home.png)<br>**Home** — overview tiles and latest inspections | ![Template designer showing the general configuration and the first form section](docs/images/02-template-designer.png)<br>**Template designer** — sections, questions and settings |
+| ![Inspection execution showing the Exterior Condition section with Take Photo buttons](docs/images/03-execution.png)<br>**Execution** — step-by-step form with photo capture | ![Inspection review with the vehicle photos attached to the answers](docs/images/04-review.png)<br>**Review** — answers with their attached photos |
+| ![Dashboard with KPI tiles and pass, fail and pending counts](docs/images/05-dashboard.png)<br>**Dashboard** — pass rate, pending and scores | |
+
+## What this demonstrates
+
+- MVC structure with a router and eight views.
+- OData v2 consumption through a model backed by the OpenUI5 MockServer.
+- Reusable XML fragments (question renderer, photo capture, signature pad, filter bar).
+- English and Spanish i18n resource bundles, plus formatters.
+- Build and deployment with GitHub Actions to GitHub Pages.
 
 ## Features and use cases
 
