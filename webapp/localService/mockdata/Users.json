@@ -1,0 +1,82 @@
+[
+  {
+    "UserId": "CMUNOZ",
+    "FullName": "Alex Morgan",
+    "Email": "alex.morgan@example.com",
+    "Role": "INSPECTOR",
+    "Plant": "1000",
+    "IsActive": true
+  },
+  {
+    "UserId": "JPEREZ",
+    "FullName": "Jordan Lee",
+    "Email": "jordan.lee@example.com",
+    "Role": "INSPECTOR",
+    "Plant": "1200",
+    "IsActive": true
+  },
+  {
+    "UserId": "RSOTO",
+    "FullName": "Taylor Brooks",
+    "Email": "taylor.brooks@example.com",
+    "Role": "INSPECTOR",
+    "Plant": "1300",
+    "IsActive": true
+  },
+  {
+    "UserId": "MGONZA",
+    "FullName": "Casey Rivera",
+    "Email": "casey.rivera@example.com",
+    "Role": "SUPERVISOR",
+    "Plant": "1100",
+    "IsActive": true
+  },
+  {
+    "UserId": "AFUENT",
+    "FullName": "Riley Carter",
+    "Email": "riley.carter@example.com",
+    "Role": "SUPERVISOR",
+    "Plant": "1300",
+    "IsActive": true
+  },
+  {
+    "UserId": "PREYES",
+    "FullName": "Jamie Foster",
+    "Email": "jamie.foster@example.com",
+    "Role": "INSPECTOR",
+    "Plant": "1300",
+    "IsActive": true
+  },
+  {
+    "UserId": "JCONTR",
+    "FullName": "Morgan Hayes",
+    "Email": "morgan.hayes@example.com",
+    "Role": "INSPECTOR",
+    "Plant": "1000",
+    "IsActive": true
+  },
+  {
+    "UserId": "CVARGAS",
+    "FullName": "Quinn Bennett",
+    "Email": "quinn.bennett@example.com",
+    "Role": "INSPECTOR",
+    "Plant": "1000",
+    "IsActive": true
+  },
+  {
+    "UserId": "LTORRE",
+    "FullName": "Drew Sullivan",
+    "Email": "drew.sullivan@example.com",
+    "Role": "SUPERVISOR",
+    "Plant": "1000",
+    "IsActive": true
+  },
+  {
+    "UserId": "ADMIN",
+    "FullName": "System Administrator",
+    "Email": "system.administrator@example.com",
+    "Role": "ADMIN",
+    "Plant": "1000",
+    "IsActive": true
+  }
+]

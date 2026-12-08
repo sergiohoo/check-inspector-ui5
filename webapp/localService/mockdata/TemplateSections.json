@@ -1,0 +1,314 @@
+[
+  {
+    "SectionId": "TPL001-SEC01",
+    "TemplateId": "TPL001",
+    "Title": "Vehicle Details",
+    "Description": "Record the vehicle and customer information when checking in at the workshop.",
+    "SortOrder": 1,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL001-SEC02",
+    "TemplateId": "TPL001",
+    "Title": "Exterior Condition",
+    "Description": "Inspect and photograph the vehicle's exterior condition before starting any work.",
+    "SortOrder": 2,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL001-SEC03",
+    "TemplateId": "TPL001",
+    "Title": "Interior Condition",
+    "Description": "Check the condition of the cabin, dashboard and interior systems of the vehicle.",
+    "SortOrder": 3,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL001-SEC04",
+    "TemplateId": "TPL001",
+    "Title": "Item Inventory",
+    "Description": "Record all items that remain in the vehicle during its stay at the workshop to avoid later claims.",
+    "SortOrder": 4,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL001-SEC05",
+    "TemplateId": "TPL001",
+    "Title": "Signature and Acceptance",
+    "Description": "Final remarks and acceptance signatures from the customer and the receptionist.",
+    "SortOrder": 5,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL002-SEC01",
+    "TemplateId": "TPL002",
+    "Title": "Work Verification",
+    "Description": "Verify that all requested work was completed according to the work order.",
+    "SortOrder": 1,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL002-SEC02",
+    "TemplateId": "TPL002",
+    "Title": "Post-Service Quality Control",
+    "Description": "Perform functional tests on the vehicle to ensure the quality of the service delivered.",
+    "SortOrder": 2,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL002-SEC03",
+    "TemplateId": "TPL002",
+    "Title": "Handover Condition",
+    "Description": "Photograph the vehicle's condition at the time of handover and verify the inventory.",
+    "SortOrder": 3,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL002-SEC04",
+    "TemplateId": "TPL002",
+    "Title": "Handover to Customer",
+    "Description": "Record the formal handover of the vehicle to the customer with signature of acceptance.",
+    "SortOrder": 4,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL003-SEC01",
+    "TemplateId": "TPL003",
+    "Title": "Identification",
+    "Description": "Vehicle identification details and the route assigned for the day.",
+    "SortOrder": 1,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL003-SEC02",
+    "TemplateId": "TPL003",
+    "Title": "Documentation",
+    "Description": "Verify that all vehicle and driver documentation is valid.",
+    "SortOrder": 2,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL003-SEC03",
+    "TemplateId": "TPL003",
+    "Title": "Tires and Wheels",
+    "Description": "Visually inspect the condition of the four tires and the spare wheel. Check wear, cuts and pressure.",
+    "SortOrder": 3,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL003-SEC04",
+    "TemplateId": "TPL003",
+    "Title": "Lights and Signaling",
+    "Description": "Check that all exterior lights and the horn work.",
+    "SortOrder": 4,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL003-SEC05",
+    "TemplateId": "TPL003",
+    "Title": "Engine and Fluids",
+    "Description": "Visually check the engine fluid levels with the vehicle cold.",
+    "SortOrder": 5,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL003-SEC06",
+    "TemplateId": "TPL003",
+    "Title": "Safety Equipment",
+    "Description": "Verify that all legally required safety equipment is present and in good condition.",
+    "SortOrder": 6,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL004-SEC01",
+    "TemplateId": "TPL004",
+    "Title": "Delivery Details",
+    "Description": "Record the delivery note and transport details.",
+    "SortOrder": 1,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL004-SEC02",
+    "TemplateId": "TPL004",
+    "Title": "Quantity Verification",
+    "Description": "Compare the quantities received against those declared on the delivery note.",
+    "SortOrder": 2,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL004-SEC03",
+    "TemplateId": "TPL004",
+    "Title": "Visual Quality Control",
+    "Description": "Visually inspect the condition of the materials and their packaging. Record any anomaly.",
+    "SortOrder": 3,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL004-SEC04",
+    "TemplateId": "TPL004",
+    "Title": "Decision and Signature",
+    "Description": "Record the decision to accept or reject the material and the corresponding signatures.",
+    "SortOrder": 4,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL005-SEC01",
+    "TemplateId": "TPL005",
+    "Title": "Area Identification",
+    "Description": "Identify the area, line or workstation to be audited.",
+    "SortOrder": 1,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL005-SEC02",
+    "TemplateId": "TPL005",
+    "Title": "Seiri (Sort) — Only what is necessary",
+    "Description": "Assess whether the area contains only items needed for the work. Unnecessary items must be tagged with a red tag or removed.",
+    "SortOrder": 2,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL005-SEC03",
+    "TemplateId": "TPL005",
+    "Title": "Seiton (Set in Order) — A place for everything",
+    "Description": "Assess whether each item has an assigned place, is labeled and is easy to find.",
+    "SortOrder": 3,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL005-SEC04",
+    "TemplateId": "TPL005",
+    "Title": "Seiso (Shine) — The area is clean",
+    "Description": "Assess the cleanliness of the area, equipment and waste containers.",
+    "SortOrder": 4,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL005-SEC05",
+    "TemplateId": "TPL005",
+    "Title": "Seiketsu (Standardize) — Clear standards",
+    "Description": "Assess the existence and visibility of standards, procedures and visual controls.",
+    "SortOrder": 5,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL005-SEC06",
+    "TemplateId": "TPL005",
+    "Title": "Shitsuke (Sustain) — Habit and continuous improvement",
+    "Description": "Assess the team's level of commitment to the 5S methodology and continuous improvement.",
+    "SortOrder": 6,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL006-SEC01",
+    "TemplateId": "TPL006",
+    "Title": "Identification",
+    "Description": "Identify the plant area, shift and time of the check.",
+    "SortOrder": 1,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL006-SEC02",
+    "TemplateId": "TPL006",
+    "Title": "Temperature Control",
+    "Description": "Record the temperature of each refrigeration unit and verify it is within the allowed range.",
+    "SortOrder": 2,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL006-SEC03",
+    "TemplateId": "TPL006",
+    "Title": "Sanitary Conditions",
+    "Description": "Verify the cleanliness and hygiene conditions of the area against HACCP standards.",
+    "SortOrder": 3,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL006-SEC04",
+    "TemplateId": "TPL006",
+    "Title": "Personnel",
+    "Description": "Verify that personnel comply with the personal hygiene rules required for food handling.",
+    "SortOrder": 4,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL007-SEC01",
+    "TemplateId": "TPL007",
+    "Title": "Extinguisher Identification",
+    "Description": "Identify the extinguisher to inspect by its code, location and technical characteristics.",
+    "SortOrder": 1,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL007-SEC02",
+    "TemplateId": "TPL007",
+    "Title": "Extinguisher Condition",
+    "Description": "Verify the physical and operating condition of the extinguisher per current regulations.",
+    "SortOrder": 2,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL007-SEC03",
+    "TemplateId": "TPL007",
+    "Title": "Accessibility and Signage",
+    "Description": "Verify that the extinguisher is accessible and properly marked per D.S. 594.",
+    "SortOrder": 3,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL007-SEC04",
+    "TemplateId": "TPL007",
+    "Title": "Other Emergency Equipment",
+    "Description": "Complete only if other emergency equipment at this location needs inspection (wet riser, emergency lighting, signage).",
+    "SortOrder": 4,
+    "IsRequired": false
+  },
+  {
+    "SectionId": "TPL008-SEC01",
+    "TemplateId": "TPL008",
+    "Title": "Employee Details",
+    "Description": "Record the new employee's personal and employment details.",
+    "SortOrder": 1,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL008-SEC02",
+    "TemplateId": "TPL008",
+    "Title": "Legal Documentation",
+    "Description": "Verify that all legal and contractual documents have been signed and filed.",
+    "SortOrder": 2,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL008-SEC03",
+    "TemplateId": "TPL008",
+    "Title": "IT Access and Equipment",
+    "Description": "Verify delivery of credentials and equipment and the setup of system access.",
+    "SortOrder": 3,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL008-SEC04",
+    "TemplateId": "TPL008",
+    "Title": "Personal Protective Equipment",
+    "Description": "If the position requires PPE, record the items issued and the corresponding sizes.",
+    "SortOrder": 4,
+    "IsRequired": false
+  },
+  {
+    "SectionId": "TPL008-SEC05",
+    "TemplateId": "TPL008",
+    "Title": "Inductions and Training",
+    "Description": "Record the inductions and training sessions given to the new employee.",
+    "SortOrder": 5,
+    "IsRequired": true
+  },
+  {
+    "SectionId": "TPL008-SEC06",
+    "TemplateId": "TPL008",
+    "Title": "Closing and Signatures",
+    "Description": "Close the onboarding process with signatures from the employee, supervisor and HR.",
+    "SortOrder": 6,
+    "IsRequired": true
+  }
+]

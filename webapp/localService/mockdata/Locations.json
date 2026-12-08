@@ -1,0 +1,44 @@
+[
+  {
+    "LocationId": "LOC001",
+    "Name": "Capital City Downtown Auto Shop",
+    "Address": "100 Example Street, Demo City",
+    "Plant": "1000",
+    "IsActive": true
+  },
+  {
+    "LocationId": "LOC002",
+    "Name": "Southside Central Warehouse",
+    "Address": "200 Example Street, Demo City",
+    "Plant": "1100",
+    "IsActive": true
+  },
+  {
+    "LocationId": "LOC003",
+    "Name": "Transport Operations Base — Highway 5",
+    "Address": "Demo Route km 10, Demo City",
+    "Plant": "1200",
+    "IsActive": true
+  },
+  {
+    "LocationId": "LOC004",
+    "Name": "Northville Branch",
+    "Address": "300 Example Street, Demo City",
+    "Plant": "2000",
+    "IsActive": true
+  },
+  {
+    "LocationId": "LOC005",
+    "Name": "Westfield Production Plant",
+    "Address": "400 Demo Road, Demo City",
+    "Plant": "1300",
+    "IsActive": true
+  },
+  {
+    "LocationId": "LOC006",
+    "Name": "Midtown Head Office",
+    "Address": "500 Example Street, 5th floor, Demo City",
+    "Plant": "1000",
+    "IsActive": true
+  }
+]
