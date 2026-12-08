@@ -153,7 +153,6 @@ sap.ui.define([
 			var oExecModel = this.getView().getModel("exec");
 			var sTemplateId = oExecModel.getProperty("/selectedTemplateId");
 			var sLocationId = oExecModel.getProperty("/selectedLocationId");
-			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 
 			if (!sTemplateId) {
 				MessageBox.warning("Debe seleccionar una plantilla");
@@ -241,7 +240,7 @@ sap.ui.define([
 			oNavContainer.removeAllPages();
 			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 
-			aSections.forEach(function (oSection, iSecIndex) {
+			aSections.forEach(function (oSection) {
 				var oPage = new Page({
 					showHeader: false,
 					enableScrolling: true
@@ -275,7 +274,6 @@ sap.ui.define([
 		 * Construye el control UI para una pregunta según su tipo
 		 */
 		_buildQuestionControl: function (oQuestion, oBundle) {
-			var oExecModel = this.getView().getModel("exec");
 			var sQuestionId = oQuestion.QuestionId;
 
 			// Contenedor de la pregunta
@@ -766,7 +764,6 @@ sap.ui.define([
 		onNavBack: function () {
 			var oExecModel = this.getView().getModel("exec");
 			if (oExecModel.getProperty("/inspectionStarted")) {
-				var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 				MessageBox.confirm("¿Desea salir? El progreso no guardado se perderá.", {
 					onClose: function (sAction) {
 						if (sAction === MessageBox.Action.OK) {

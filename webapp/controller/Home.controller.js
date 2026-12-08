@@ -37,7 +37,6 @@ sap.ui.define([
 		_loadDashboardData: function () {
 			var oModel = this.getOwnerComponent().getModel();
 			var oHomeModel = this.getView().getModel("home");
-			var oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 
 			// Leer checklists
 			oModel.read("/Checklists", {
@@ -70,7 +69,6 @@ sap.ui.define([
 						fAvg = Math.round(fSum / aWithScore.length * 10) / 10;
 					}
 
-					var sScoreState = fAvg >= 80 ? "Success" : fAvg >= 50 ? "Warning" : "Error";
 
 					// Últimas inspecciones (max 5)
 					var aRecent = aChecklists

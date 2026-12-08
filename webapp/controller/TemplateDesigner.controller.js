@@ -383,7 +383,7 @@ sap.ui.define([
 		/**
 		 * Cambio de tipo de pregunta
 		 */
-		onQuestionTypeChange: function (oEvent) {
+		onQuestionTypeChange: function () {
 			// El binding bidireccional ya maneja el cambio
 		},
 
