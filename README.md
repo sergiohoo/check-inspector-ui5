@@ -9,7 +9,7 @@
 
 Runs entirely in your browser (OpenUI5 1.120.51, Horizon theme). All data is simulated.
 
-<!-- demo.gif goes here -->
+![Check Inspector demo](docs/images/demo.gif)
 
 ## Screenshots
 

@@ -1,11 +1,12 @@
 # Estado actual — Check Inspector · Fiori/SAPUI5 (publicación)
 
-**Última actualización:** 2026-12-08 (CI-05c ejecutado)
+**Última actualización:** 2026-12-08 (GIF de la demo en el README)
 **Sprint actual:** S0 · Seguro de publicar (CI-03 hecho, pendiente de revisión)
-**Rama activa:** `docs/screenshots` (sale de `main`; sin push)
+**Rama activa:** `docs/demo-gif` (sale de `main`; sin push)
 **Último ticket aprobado:** — (CI-01 y CI-01b entregados, a la espera de aprobación)
 
 ## Hecho
+- `docs/images/demo.gif` (grabado por Sergio, 380 KB) enlazado en el README en lugar del marcador.
 - CI-05c: 5 capturas en `docs/images/` (1440x900, demo en vivo, < 300 KB cada una) y galería en el README, con la sección "What this demonstrates". `scripts/capture-screenshots.mjs` pilota Edge por DevTools (sin dependencias), espera a que la app y las imágenes carguen y hace los clics de la captura de ejecución. Falta el GIF (`<!-- demo.gif goes here -->`).
 - CI-05a (parcial): README en inglés con todas las secciones; capturas y GIF pendientes (marcadores HTML). Script `scripts/capture-screenshots.mjs` (Edge headless, sin dependencias) listo pero sin ejecutar para commit; su ruta de ejecución (`CHK-2026-000005`) debe revisarse para que muestre foto y firma.
 - CI-05pre2: "Completed Today" cuenta solo checklists finalizados hoy (CompletedAt desde las 00:00 locales; con la demo cargada a partir de las ~02:30 salen 2); colores de los números del Dashboard corregidos (las variables CSS de tema no existen en 1.120, se usan con valor de respaldo; ver BC-47).
@@ -17,7 +18,7 @@
 - Revisión de publicabilidad: los datos de prueba son ficticios; **las imágenes no se pueden publicar** (marcas de terceros, una patente y una foto de origen desconocido).
 
 ## Próximo paso
-- Sergio graba el GIF de 10 a 15 s y lo enlaza en el README en lugar de `<!-- demo.gif goes here -->`.
+- Sergio aprueba el merge de `docs/demo-gif` a `main`.
 
 ## Decisiones vigentes
 - No se reescribe la app; solo se pule para publicarla.
