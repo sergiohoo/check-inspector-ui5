@@ -36,13 +36,13 @@ Formato: `ID · título · origen · prioridad · esfuerzo · nota`. Lo que est�
 - BC-41 · docs/estado_actual.md y docs/plan_de_trabajo.md contienen rutas locales (<user home>...) y _private/ las excluye solo en disco; revisar antes de hacer público el repo · CI-03 · Media · S
 
 
+- BC-47 · El tema sap_horizon de 1.120 no expone las variables CSS `--sap*` en la página, así que las reglas de style.css que usan `var(--sap…)` sin valor de respaldo no tienen efecto; revisar el resto de style.css · CI-05pre2 · Media · S
+
 ## Resueltos
 - BC-35 · Fechas del mockdata: `mockserver.js` las desplaza al iniciar para que la inspección más reciente quede 1 h en el pasado (CI-05pre)
 - BC-36 · "Control Panel" → "Overview" en inglés (CI-05pre)
 - BC-43 · Dashboard: "Pending" y el gráfico Pass/Fail/Pending usan la misma regla (Result = PENDING, 7 de 15) (CI-05pre)
 - BC-44 · Contraste: naranja del Dashboard con `--sapCriticalTextColor` (5,17:1 sobre blanco; antes 3,36:1) (CI-05pre)
-
-- BC-47 · El tema sap_horizon de 1.120 no expone las variables CSS `--sap*` en la página, así que las reglas de style.css que usan `var(--sap…)` sin valor de respaldo no tienen efecto; revisar el resto de style.css · CI-05pre2 · Media · S
 - BC-45 · Números del Dashboard (PASS verde, FAIL rojo, Pending naranja): clases con tokens `--sap*TextColor` y valor de respaldo de Horizon (CI-05pre2)
 - BC-46 · Home "Completed Today" cuenta solo los finalizados hoy (hora del navegador); las fechas se desplazan para que el último termine hace 20 min (CI-05pre2)
 
