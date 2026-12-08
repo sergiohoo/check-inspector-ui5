@@ -1,18 +1,19 @@
 # Estado actual — Check Inspector · Fiori/SAPUI5 (publicación)
 
-**Última actualización:** 2026-12-08 (CI-02b ejecutado)
-**Sprint actual:** S0 · Seguro de publicar (CI-02b hecho, pendiente de revisión)
-**Rama activa:** `chore/english-rename` (sale de `main`; `chore/assets-data` ya está en `main`; esta rama sin push)
+**Última actualización:** 2026-12-08 (CI-03 ejecutado)
+**Sprint actual:** S0 · Seguro de publicar (CI-03 hecho, pendiente de revisión)
+**Rama activa:** `chore/gh-pages` (sale de `main`; `main` ya incluye CI-02b; esta rama sin push)
 **Último ticket aprobado:** — (CI-01 y CI-01b entregados, a la espera de aprobación)
 
 ## Hecho
+- CI-03: `index.html` carga OpenUI5 desde `https://sdk.openui5.org/1.120.51/resources/sap-ui-core.js`; el CDN ya no sirve 1.120.12 (solo el último parche de cada línea), así que `ui5.yaml` también pasó a 1.120.51 (misma línea LTS). Favicon inline (`data:,`). `npm run build` genera `dist/` (2,8 MB, 18 imágenes, 8 JSON). Probado en subdirectorio simulando Pages. Workflow `.github/workflows/pages.yml` escrito y validado (no ejecutado; Pages requiere repo público).
 - CI-01/CI-01b: .gitignore, imágenes movidas fuera del repo, marcas y patente neutralizadas en el mockdata (valores y nombres de imagen), renombre a check-inspector-ui5, importación de la app, LICENSE MIT, docs/es, ESLint 9 (`npm run lint` en 0) y @ui5/linter (`npm run lint:ui5`, informativo; ver BC-20). Historial local reescrito para que la patente no exista en ningún commit.
 - Imágenes originales (12 archivos, fuera del repo): "<project folder>/_originales_privados/".
-- La app existe y funciona localmente con MockServer (8 vistas, OpenUI5 1.120.12).
+- La app existe y funciona localmente con MockServer (8 vistas, OpenUI5 1.120.51).
 - Revisión de publicabilidad: los datos de prueba son ficticios; **las imágenes no se pueden publicar** (marcas de terceros, una patente y una foto de origen desconocido).
 
 ## Próximo paso
-- El CTO revisa CI-02b (prueba de humo en http://localhost:8081/index.html, y con ?sap-ui-language=es) y escribe CI-03.
+- El CTO revisa CI-03 (prueba de humo en http://localhost:8090/check-inspector-ui5/ y http://localhost:8081/index.html), decide si hace público el repo y activa Pages (Settings > Pages > Source: GitHub Actions).
 
 ## Decisiones vigentes
 - No se reescribe la app; solo se pule para publicarla.
@@ -26,7 +27,7 @@
 - [x] **¿Existe implementación ABAP del backend?** No (respondido el 2026-12-08). El README dice "specified, not implemented". La implementación queda como proyecto 4 (BC-10).
 
 ## Riesgos abiertos
-- Versión del CDN de OpenUI5 1.120 en GitHub Pages: verificar en CI-03.
+- Versión del CDN: verificada en CI-03 (1.120.51 sí existe; 1.120.12 no). Si el CDN retira 1.120.51 en el futuro, hay que subir el parche.
 - Historial de git: las imágenes actuales no deben entrar en ningún commit (verificado en CI-01b).
 - La rama `chore/repo-hygiene` está sin publicar; no hacer push sin aprobación de Sergio.
 

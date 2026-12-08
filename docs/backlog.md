@@ -29,6 +29,13 @@ Formato: `ID · título · origen · prioridad · esfuerzo · nota`. Lo que est�
 - BC-32 · No se probó con clics el selector de idioma del menú de usuario (solo carga de las 9 rutas en inglés y español, sin errores de consola) ni los flujos de ejecución completa; faltan pruebas OPA/QUnit · CI-02b · Media · M
 - BC-33 · Los UserId (CMUNOZ, JPEREZ, …) y los comentarios de código en español no se tocaron (son IDs / fuera del alcance de CI-02b); los comentarios de código siguen en español en gran parte de los controladores · CI-02b · Baja · S
 - BC-34 · Opciones de marca de vehículo reemplazadas por marcas inventadas (Acme, Apex, Borealis…) para no mostrar marcas reales; los IDs TPL/CHK no cambian · CI-02b · — · —
+- BC-35 · Fechas del mockdata en 2024: la app muestra "2 years ago"; mover fechas o generarlas relativas a hoy · CI-03 · Media · S
+- BC-36 · Home muestra "Control Panel" (traducción literal de "Panel de control"); usar "Dashboard"/"Overview" · CI-03 · Baja · S
+- BC-37 · La plantilla de extintores cita normas chilenas (D.S. 594, NCh 2120); neutralizar o dejar como ejemplo genérico · CI-03 · Baja · S
+- BC-38 · El CDN solo conserva el último parche de cada línea (1.120.12 ya no existe): el workflow y index.html dependen de 1.120.51; considerar autoalojar las librerías en dist/ (ui5 build --all) si se necesita reproducibilidad · CI-03 · Media · M
+- BC-39 · Con `ui5 serve` (npm start) el navegador pide Component-preload.js que no existe en webapp/ (404 inofensivo, UI5 carga los archivos sueltos); en el sitio compilado no ocurre · CI-03 · Baja · S
+- BC-40 · Mensaje "Permissions policy violation: unload is not allowed" en consola (viene de OpenUI5 ResizeHandler, no del proyecto); es informativo en Edge/Chrome recientes · CI-03 · Baja · —
+- BC-41 · docs/estado_actual.md y docs/plan_de_trabajo.md contienen rutas locales (<user home>...) y _private/ las excluye solo en disco; revisar antes de hacer público el repo · CI-03 · Media · S
 
 ## Descartados
 - (ninguno por ahora)
