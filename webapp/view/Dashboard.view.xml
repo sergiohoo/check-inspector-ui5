@@ -70,7 +70,7 @@
 						</layout:HorizontalLayout>
 						<ProgressIndicator
 							percentValue="{dash>/passRate}"
-							displayValue="{dash>/passRate}% aprobados"
+							displayValue="{= ${dash>/passRate} + '% ' + ${i18n>dashPassedSuffix} }"
 							state="Success"
 							class="sapUiSmallMarginTop"/>
 					</VBox>

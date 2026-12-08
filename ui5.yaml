@@ -1,10 +1,10 @@
-﻿specVersion: "3.0"
+specVersion: "3.0"
 metadata:
   name: check-inspector-ui5
 type: application
 framework:
   name: OpenUI5
-  version: "1.120.12"
+  version: "1.120.51"
   libraries:
     - name: sap.m
     - name: sap.f
