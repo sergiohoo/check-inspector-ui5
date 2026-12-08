@@ -1,4 +1,4 @@
-# SAP Check Inspector — Especificación Backend ABAP/OData
+# Check Inspector — Especificación Backend ABAP/OData
 
 ## 1. Servicio OData — SEGW
 

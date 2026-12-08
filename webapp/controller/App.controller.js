@@ -4,15 +4,25 @@ sap.ui.define([
 ], function (Controller, Device) {
 	"use strict";
 
+	var LANGUAGE_KEY = "checkinspector.language";
+
 	return Controller.extend("checkinspector.controller.App", {
 		onInit: function () {
+			// Apply the language saved by the user, unless the URL already forces one
+			var sSaved = window.localStorage.getItem(LANGUAGE_KEY);
+			var oParams = new URLSearchParams(window.location.search);
+			if (sSaved && !oParams.get("sap-ui-language") && sSaved !== "en") {
+				this._reloadWithLanguage(sSaved);
+				return;
+			}
+
 			var oAppModel = this.getOwnerComponent().getModel("app");
 
-			// En móvil, colapsar menú lateral por defecto
+			// On phones, collapse the side menu by default
 			oAppModel.setProperty("/sideExpanded", !Device.system.phone);
 			oAppModel.setProperty("/selectedNavKey", "home");
 
-			// Escuchar cambios de ruta para actualizar la selección del menú
+			// Listen to route changes to update the menu selection
 			this.getOwnerComponent().getRouter().attachRouteMatched(this._onRouteMatched, this);
 		},
 
@@ -71,8 +81,23 @@ sap.ui.define([
 		/**
 		 * Press en avatar de usuario
 		 */
-		onUserPress: function () {
-			// Futuro: menú de usuario con cambio de rol, logout, etc.
+		onUserPress: function (oEvent) {
+			this.byId("userMenu").openBy(oEvent.getSource());
+		},
+
+		/**
+		 * Language selection from the user menu: remember it and reload with the URL parameter
+		 */
+		onLanguageSelect: function (oEvent) {
+			var sLanguage = oEvent.getSource().getKey();
+			window.localStorage.setItem(LANGUAGE_KEY, sLanguage);
+			this._reloadWithLanguage(sLanguage);
+		},
+
+		_reloadWithLanguage: function (sLanguage) {
+			var oUrl = new URL(window.location.href);
+			oUrl.searchParams.set("sap-ui-language", sLanguage);
+			window.location.href = oUrl.toString();
 		}
 	});
 });

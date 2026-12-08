@@ -1,8 +1,8 @@
-# SAP Check Inspector - Documentacion del Proyecto
+# Check Inspector - Documentacion del Proyecto
 
-## Que es SAP Check Inspector
+## Que es Check Inspector
 
-SAP Check Inspector es una aplicacion Fiori/OpenUI5 para gestionar checklists e inspecciones configurables en entornos SAP. Permite crear plantillas de inspeccion, ejecutar checklists en campo, calcular puntajes automaticamente, gestionar aprobaciones y visualizar analiticas en un dashboard.
+Check Inspector es una aplicacion Fiori/OpenUI5 para gestionar checklists e inspecciones configurables en entornos SAP. Permite crear plantillas de inspeccion, ejecutar checklists en campo, calcular puntajes automaticamente, gestionar aprobaciones y visualizar analiticas en un dashboard.
 
 **Casos de uso**: inspecciones vehiculares, control de calidad, auditorias 5S, seguridad alimentaria (HACCP), recepcion de materiales, onboarding de personal, entre otros.
 

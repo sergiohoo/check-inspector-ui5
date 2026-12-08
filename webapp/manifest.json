@@ -60,7 +60,7 @@
         "settings": {
           "bundleName": "checkinspector.i18n.i18n",
           "supportedLocales": ["en", "es"],
-          "fallbackLocale": "es"
+          "fallbackLocale": "en"
         }
       },
       "": {

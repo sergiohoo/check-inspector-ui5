@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>SAP Check Inspector</title>
+	<title>Check Inspector</title>
 
 	<script
 		id="sap-ui-bootstrap"
@@ -13,20 +13,20 @@
 		data-sap-ui-compatVersion="edge"
 		data-sap-ui-async="true"
 		data-sap-ui-frameOptions="trusted"
-		data-sap-ui-language="es">
+		data-sap-ui-language="en">
 	</script>
 
 	<script>
 		sap.ui.getCore().attachInit(function () {
-			// Inicializar MockServer ANTES de crear el Component
+			// Initialize the MockServer BEFORE creating the Component
 			sap.ui.require([
 				"checkinspector/localService/mockserver",
 				"sap/ui/core/ComponentContainer"
 			], function (mockserver, ComponentContainer) {
-				// Iniciar mock server primero
+				// Start the mock server first
 				mockserver.init();
 
-				// Luego crear el componente
+				// Then create the component
 				new ComponentContainer({
 					name: "checkinspector",
 					settings: {},

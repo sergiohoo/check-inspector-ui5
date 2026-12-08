@@ -17,10 +17,20 @@
 				<ToolbarSpacer/>
 				<Avatar
 					displaySize="XS"
-					initials="CM"
+					initials="AM"
 					backgroundColor="Accent6"
 					press="onUserPress"/>
 				<Text text="{app>/currentUser/fullName}" class="sapUiSmallMarginBegin"/>
+				<tnt:dependents>
+					<Menu id="userMenu">
+						<MenuItem text="{i18n>languageLabel}" icon="sap-icon://globe">
+							<items>
+								<MenuItem text="{i18n>languageEnglish}" key="en" press=".onLanguageSelect"/>
+								<MenuItem text="{i18n>languageSpanish}" key="es" press=".onLanguageSelect"/>
+							</items>
+						</MenuItem>
+					</Menu>
+				</tnt:dependents>
 			</tnt:ToolHeader>
 		</tnt:header>
 
