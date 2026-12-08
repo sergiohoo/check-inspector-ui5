@@ -6,7 +6,8 @@
     "start": "ui5 serve --open index.html",
     "build": "ui5 build --clean-dest",
     "lint": "eslint webapp",
-    "lint:ui5": "ui5lint"
+    "lint:ui5": "ui5lint",
+    "check:images": "node scripts/check-mock-images.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
