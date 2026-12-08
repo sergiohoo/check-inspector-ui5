@@ -23,8 +23,12 @@ Formato: `ID · título · origen · prioridad · esfuerzo · nota`. Lo que est�
 - BC-26 · Revisar los 12 checklists con fotos/firmas en el navegador (consola sin 404); en CI-02 solo se verificó por HTTP que las 40 URLs de imagen responden 200 · CI-02 · Media · S
 - BC-27 · Adjunto ATT-000030 (acta_recepcion_vehiculo_DEMO01.pdf, MimeType application/pdf) apunta a un PDF que no existe; no es imagen y no se tocó · CI-02 · Baja · S
 - BC-28 · La pregunta "Foto del colaborador" (CHK-2026-000014) usa una foto de bodega porque no hay imágenes de personas; considerar un avatar genérico · CI-02 · Baja · S
-- BC-29 · Los nombres de usuarios, ubicaciones (ciudades reales de Chile) y el texto "normativa chilena" siguen en el mockdata; se tratan en CI-02b · CI-02 · Media · S
+- BC-29 · RESUELTO en CI-02b: nombres de usuarios y ubicaciones ficticios y en inglés · CI-02 · — · —
 - BC-30 · `scripts/process-images.ps1` depende de System.Drawing (Windows PowerShell); si se rehace en otro SO, portar a Node con sharp como devDependency · CI-02 · Baja · S
+- BC-31 · Con ?sap-ui-language=es la interfaz está en español pero los datos del mockdata siguen en inglés (solo hay una versión de los datos) · CI-02b · Baja · M
+- BC-32 · No se probó con clics el selector de idioma del menú de usuario (solo carga de las 9 rutas en inglés y español, sin errores de consola) ni los flujos de ejecución completa; faltan pruebas OPA/QUnit · CI-02b · Media · M
+- BC-33 · Los UserId (CMUNOZ, JPEREZ, …) y los comentarios de código en español no se tocaron (son IDs / fuera del alcance de CI-02b); los comentarios de código siguen en español en gran parte de los controladores · CI-02b · Baja · S
+- BC-34 · Opciones de marca de vehículo reemplazadas por marcas inventadas (Acme, Apex, Borealis…) para no mostrar marcas reales; los IDs TPL/CHK no cambian · CI-02b · — · —
 
 ## Descartados
 - (ninguno por ahora)

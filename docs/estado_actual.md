@@ -1,8 +1,8 @@
 # Estado actual — Check Inspector · Fiori/SAPUI5 (publicación)
 
-**Última actualización:** 2026-12-08 (CI-02 ejecutado)
-**Sprint actual:** S0 · Seguro de publicar (CI-02 hecho, pendiente de revisión)
-**Rama activa:** `chore/assets-data` (sale de `main`; `main` y `chore/repo-hygiene` ya publicados en el repo privado; esta rama sin push)
+**Última actualización:** 2026-12-08 (CI-02b ejecutado)
+**Sprint actual:** S0 · Seguro de publicar (CI-02b hecho, pendiente de revisión)
+**Rama activa:** `chore/english-rename` (sale de `main`; `chore/assets-data` ya está en `main`; esta rama sin push)
 **Último ticket aprobado:** — (CI-01 y CI-01b entregados, a la espera de aprobación)
 
 ## Hecho
@@ -12,7 +12,7 @@
 - Revisión de publicabilidad: los datos de prueba son ficticios; **las imágenes no se pueden publicar** (marcas de terceros, una patente y una foto de origen desconocido).
 
 ## Próximo paso
-- El CTO revisa CI-02 (prueba de humo en http://localhost:8081/index.html) y escribe CI-02b (inglés por defecto y renombre).
+- El CTO revisa CI-02b (prueba de humo en http://localhost:8081/index.html, y con ?sap-ui-language=es) y escribe CI-03.
 
 ## Decisiones vigentes
 - No se reescribe la app; solo se pule para publicarla.
