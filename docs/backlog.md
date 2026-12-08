@@ -20,6 +20,11 @@ Formato: `ID · título · origen · prioridad · esfuerzo · nota`. Lo que est�
 - BC-23 · `npm audit` reporta vulnerabilidades en dependencias transitivas; revisar · CI-01 · Media · S
 - BC-24 · El mockdata aún tiene textos en español y datos de dominio automotriz (CI-02) · CI-01 · Media · M
 - BC-25 · package.json tiene `"type": "module"` (necesario para eslint.config.js); verificar que no afecte otras herramientas · CI-01 · Baja · S
+- BC-26 · Revisar los 12 checklists con fotos/firmas en el navegador (consola sin 404); en CI-02 solo se verificó por HTTP que las 40 URLs de imagen responden 200 · CI-02 · Media · S
+- BC-27 · Adjunto ATT-000030 (acta_recepcion_vehiculo_DEMO01.pdf, MimeType application/pdf) apunta a un PDF que no existe; no es imagen y no se tocó · CI-02 · Baja · S
+- BC-28 · La pregunta "Foto del colaborador" (CHK-2026-000014) usa una foto de bodega porque no hay imágenes de personas; considerar un avatar genérico · CI-02 · Baja · S
+- BC-29 · Los nombres de usuarios, ubicaciones (ciudades reales de Chile) y el texto "normativa chilena" siguen en el mockdata; se tratan en CI-02b · CI-02 · Media · S
+- BC-30 · `scripts/process-images.ps1` depende de System.Drawing (Windows PowerShell); si se rehace en otro SO, portar a Node con sharp como devDependency · CI-02 · Baja · S
 
 ## Descartados
 - (ninguno por ahora)

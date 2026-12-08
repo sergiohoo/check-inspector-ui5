@@ -1,8 +1,8 @@
 # Estado actual — Check Inspector · Fiori/SAPUI5 (publicación)
 
-**Última actualización:** 2026-12-08 (CI-01 y CI-01b ejecutados, pendientes de revisión del CTO)
-**Sprint actual:** S0 · Seguro de publicar (CI-01/CI-01b hechos; sin push)
-**Rama activa:** `chore/repo-hygiene` (sale de `main`; local, sin push; repo privado)
+**Última actualización:** 2026-12-08 (CI-02 ejecutado)
+**Sprint actual:** S0 · Seguro de publicar (CI-02 hecho, pendiente de revisión)
+**Rama activa:** `chore/assets-data` (sale de `main`; `main` y `chore/repo-hygiene` ya publicados en el repo privado; esta rama sin push)
 **Último ticket aprobado:** — (CI-01 y CI-01b entregados, a la espera de aprobación)
 
 ## Hecho
@@ -12,7 +12,7 @@
 - Revisión de publicabilidad: los datos de prueba son ficticios; **las imágenes no se pueden publicar** (marcas de terceros, una patente y una foto de origen desconocido).
 
 ## Próximo paso
-- El CTO revisa CI-01/CI-01b (prueba de humo en http://localhost:8081/index.html) y escribe CI-02.
+- El CTO revisa CI-02 (prueba de humo en http://localhost:8081/index.html) y escribe CI-02b (inglés por defecto y renombre).
 
 ## Decisiones vigentes
 - No se reescribe la app; solo se pule para publicarla.
@@ -22,7 +22,7 @@
 
 ## Decisiones pendientes (Sergio)
 - [x] **Nombre del repo:** `check-inspector-ui5` (decidido el 2026-12-08). Repo creado **privado y vacío** en GitHub: https://github.com/sergiohoo/check-inspector-ui5 . Se hace público al cierre de CI-03. Pendiente: corregir la descripción del repo, que quedó con una errata ("Fior-style" en vez de "Fiori-style").
-- [ ] **Fuente de las imágenes:** fotos propias (patente tapada) o de Pexels/Unsplash con atribución.
+- [x] **Fuente de las imágenes:** Pexels, con atribución en `ATTRIBUTIONS.md` (decidido por el CTO en CI-02).
 - [x] **¿Existe implementación ABAP del backend?** No (respondido el 2026-12-08). El README dice "specified, not implemented". La implementación queda como proyecto 4 (BC-10).
 
 ## Riesgos abiertos
